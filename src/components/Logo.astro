@@ -1,26 +1,28 @@
 ---
 /**
- * PLACEHOLDER logo. Replace the SVG mark with the real logo when supplied.
- * The business name stays as real text (better for accessibility and SEO).
+ * Secure Homes NI logo, linking to the homepage.
+ * The logo is inline SVG (src/assets/logo/), so it's sharp at any size and its
+ * title ("Secure Homes NI") gives the link its accessible name.
+ *
+ * tone="light" (white text) is for navy backgrounds such as the header and footer;
+ * tone="dark" (navy text) is for light backgrounds.
+ * Editable sources and PNG exports for other uses are in design/logo/.
  */
-import { site } from '../config/site';
+import logoOnLight from '../assets/logo/secure-homes-ni-logo.svg?raw';
+import logoOnDark from '../assets/logo/secure-homes-ni-logo-white.svg?raw';
+
 interface Props {
   tone?: 'dark' | 'light';
+  class?: string;
 }
-const { tone = 'dark' } = Astro.props;
+const { tone = 'dark', class: className = '' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const textColour = tone === 'light' ? 'text-paper' : 'text-navy';
-const markColour = tone === 'light' ? 'text-emerald-soft' : 'text-emerald';
+const svg = tone === 'light' ? logoOnDark : logoOnLight;
 ---
 <a
   href="/"
-  class={`inline-flex min-h-11 items-center gap-2 font-bold min-[400px]:gap-2.5 tracking-tight ${textColour}`}
+  class={`inline-flex min-h-11 shrink-0 items-center ${className}`}
   aria-current={isHome ? 'page' : undefined}
 >
-  <svg class={`size-7 shrink-0 min-[400px]:size-8 ${markColour}`} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <path d="M4 15 16 5l12 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M8 13.5V27h16V13.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
-    <circle cx="16" cy="19" r="3.25" fill="currentColor" />
-  </svg>
-  <span class="whitespace-nowrap text-base leading-none min-[400px]:text-lg">{site.name}</span>
+  <span class="block h-7 min-[400px]:h-8 sm:h-9 [&>svg]:block [&>svg]:h-full [&>svg]:w-auto" set:html={svg} />
 </a>

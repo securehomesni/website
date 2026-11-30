@@ -1,6 +1,6 @@
 ---
 /**
- * Map of the east of Northern Ireland with a marker for each town in site.areas
+ * Map of the whole of Northern Ireland, circled, with a marker for each town in site.areas
  * that has coordinates in src/data/geo.ts. Our base (site.address.locality) gets a larger marker.
  * Drawn as inline SVG, so it's sharp at any size and needs no map service or cookies.
  */
@@ -30,64 +30,69 @@ const toPath = (points: [number, number][]) => {
 };
 
 // Label position for each town, relative to its marker, chosen so labels don't overlap
+// Towns labelled on the map, and where each label sits relative to its marker.
+// At whole-country scale the towns around Belfast are close together, so only these are
+// labelled; every town still gets a marker and appears in the list beside the map.
 const labelAt: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
-  Belfast: { dx: -8, dy: 3, anchor: 'end' },
-  Newtownabbey: { dx: -6, dy: -2, anchor: 'end' },
-  Holywood: { dx: 2, dy: -6, anchor: 'start' },
-  Bangor: { dx: 6, dy: 2, anchor: 'start' },
-  Carrickfergus: { dx: 6, dy: 2, anchor: 'start' },
-  Ballyclare: { dx: -6, dy: -2, anchor: 'end' },
-  Antrim: { dx: 0, dy: -8, anchor: 'middle' },
-  Dundonald: { dx: 0, dy: 12, anchor: 'middle' },
-  Newtownards: { dx: 6, dy: 2, anchor: 'start' },
-  Comber: { dx: 6, dy: 3, anchor: 'start' },
-  Carryduff: { dx: 0, dy: 11, anchor: 'middle' },
-  Lisburn: { dx: -6, dy: 3, anchor: 'end' },
+  Belfast: { dx: -11, dy: 5, anchor: 'end' },
+  Antrim: { dx: 0, dy: -11, anchor: 'middle' },
+  Carrickfergus: { dx: 2, dy: -10, anchor: 'middle' },
+  Bangor: { dx: 9, dy: 4, anchor: 'start' },
+  Lisburn: { dx: -9, dy: 5, anchor: 'end' },
 };
 
 const markers = site.areas
   .filter((name) => towns[name])
   .map((name) => {
     const [x, y] = project(towns[name]);
-    return { name, x, y, base: name === site.address.locality, label: labelAt[name] ?? { dx: 6, dy: 3, anchor: 'start' as const } };
+    return { name, x, y, base: name === site.address.locality, label: labelAt[name] };
   });
-const base = markers.find((m) => m.base);
-const description = `Map of the east of Northern Ireland showing the areas we cover: ${markers.map((m) => m.name).join(', ')}.`;
+
+// A circle around the whole of Northern Ireland: centred on the outline, reaching its furthest point
+const pts = outline.map(project);
+const xs = pts.map((p) => p[0]);
+const ys = pts.map((p) => p[1]);
+const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+const r = Math.max(...pts.map(([x, y]) => Math.hypot(x - cx, y - cy))) + 14;
+const pad = 10;
+const viewBox = `${(cx - r - pad).toFixed(0)} ${(cy - r - pad).toFixed(0)} ${(2 * (r + pad)).toFixed(0)} ${(2 * (r + pad)).toFixed(0)}`;
+
+const description = `Map of Northern Ireland, circled to show we cover the whole country, with the towns we cover most often around Belfast: ${markers.map((m) => m.name).join(', ')}.`;
 ---
 <figure>
-  <svg viewBox="430 160 330 280" class="block h-auto w-full rounded-md border border-line bg-[#eef3f6]" role="img" aria-label={description}>
-    <path d={toPath(outline)} fill="#e6f3ec" stroke="#16835d" stroke-width="1.2" stroke-linejoin="round" />
-    {loughs.map((l) => <path d={toPath(l)} fill="#eef3f6" stroke="#16835d" stroke-width="1" stroke-linejoin="round" />)}
-
-    {base && <circle cx={base.x} cy={base.y + 8} r="62" fill="#16835d" fill-opacity="0.08" stroke="#16835d" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />}
+  <svg viewBox={viewBox} class="mx-auto block h-auto w-full max-w-[36rem]" role="img" aria-label={description}>
+    <circle cx={cx} cy={cy} r={r} fill="#e6f3ec" fill-opacity="0.6" stroke="#16835d" stroke-width="2.5" stroke-dasharray="10 8" />
+    <path d={toPath(outline)} fill="#ffffff" stroke="#16835d" stroke-width="2.5" stroke-linejoin="round" />
+    {loughs.map((l) => <path d={toPath(l)} fill="#e6f3ec" stroke="#16835d" stroke-width="2" stroke-linejoin="round" />)}
 
     {markers.map((m) => (
       <g>
         {m.base ? (
           <>
-            <circle cx={m.x} cy={m.y} r="6.5" fill="#16835d" fill-opacity="0.25" />
-            <circle cx={m.x} cy={m.y} r="3.6" fill="#126e4b" stroke="#fff" stroke-width="1.2" />
+            <circle cx={m.x} cy={m.y} r="13" fill="#16835d" fill-opacity="0.25" />
+            <circle cx={m.x} cy={m.y} r="7" fill="#126e4b" stroke="#fff" stroke-width="2.5" />
           </>
         ) : (
-          <circle cx={m.x} cy={m.y} r="2.4" fill="#142638" stroke="#fff" stroke-width="0.8" />
+          <circle cx={m.x} cy={m.y} r="4.5" fill="#142638" stroke="#fff" stroke-width="1.5" />
         )}
-        <text
-          x={m.x + m.label.dx}
-          y={m.y + m.label.dy}
-          text-anchor={m.label.anchor}
-          font-size={m.base ? 8.5 : 6.5}
-          font-weight={m.base ? 700 : 500}
-          fill="#142638"
-          paint-order="stroke"
-          stroke="#eef3f6"
-          stroke-width="2"
-          stroke-linejoin="round"
-        >{m.name}</text>
+        {m.label && (
+          <text
+            x={m.x + m.label.dx}
+            y={m.y + m.label.dy}
+            text-anchor={m.label.anchor}
+            font-size={m.base ? 19 : 14}
+            font-weight={m.base ? 700 : 600}
+            fill="#142638"
+            paint-order="stroke"
+            stroke="#ffffff"
+            stroke-width="4"
+            stroke-linejoin="round"
+          >{m.name}</text>
+        )}
       </g>
     ))}
 
-    <text x="468" y="318" font-size="6.5" font-style="italic" fill="#4f5b62" text-anchor="middle">Lough Neagh</text>
-    <text x="712" y="262" font-size="6.5" font-style="italic" fill="#4f5b62" text-anchor="middle">Belfast Lough</text>
-    <text x="740" y="330" font-size="6.5" font-style="italic" fill="#4f5b62" text-anchor="middle">Irish Sea</text>
+    <text x="468" y="322" font-size="13" font-style="italic" fill="#4f5b62" text-anchor="middle">Lough Neagh</text>
   </svg>
 </figure>

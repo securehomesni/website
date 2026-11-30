@@ -120,13 +120,13 @@ The rating, review count and Google profile link are `reviews` in `src/config/si
 Put the official logo files (from the manufacturers, e.g. their installer portals) in `public/brands/`, then set `logo` for each brand in `brands` in `src/config/site.ts`, e.g. `'/brands/hikvision.svg'`. Until then the names show as text. Each brand appears on the service page named in its `service` field (Hikvision on CCTV, Pyronix on intruder alarms).
 
 ### Areas map
-The map in "Areas we cover" is drawn from `src/data/geo.ts`. To put a new town on it, add it to `site.areas` and its longitude and latitude to `towns`.
+The map in "Areas we cover" is drawn from `src/data/geo.ts`: the whole of Northern Ireland inside a dashed circle, with a marker for every town in `site.areas` and labels for the five set in `components/AreasMap.astro`. To put a new town on it, add it to `site.areas` and its longitude and latitude to `towns`.
 
 ### SSAIB logo
 `public/ssaib-certified.svg`, shown through `components/SsaibLogo.astro`. The mark is white, so use it on navy only.
 
 ### Logo
-Replace the placeholder SVG in `src/components/Logo.astro` and `public/favicon.svg`, and the social sharing image `public/og-default.png` (1200 × 630).
+The logo is recreated in the brand colours from the client's original. `src/assets/logo/secure-homes-ni-logo.svg` (navy and emerald, for light backgrounds) and `secure-homes-ni-logo-white.svg` (white and light green, for navy) are inlined by `components/Logo.astro`. Transparent PNGs and the generator script are in `design/logo/`. The favicon (`public/favicon.svg`) and sharing image (`public/og-default.png`) use the same mark.
 
 ---
 
@@ -212,7 +212,7 @@ Before launch, and after big changes:
 - [ ] Real SSAIB number and a direct link to your SSAIB directory entry
 - [ ] Real review rating, count and link (never estimate these)
 - [ ] Real photos with accurate alt text, checked for anything that identifies a home
-- [ ] Real logo, favicon and OG image
+- [x] Real logo, favicon and OG image
 - [ ] Unique local copy for each location page
 - [ ] Privacy policy reviewed and retention periods confirmed
 - [ ] Accessibility statement updated with test date and any known issues

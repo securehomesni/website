@@ -13,13 +13,10 @@ const year = new Date().getFullYear();
       <Logo tone="light" />
       <p class="mt-4 max-w-xs text-sm text-paper/85">{site.description}</p>
 
-      <div class="mt-8 border-l-2 border-emerald-soft pl-4">
-        <SsaibLogo height={52} />
-        <p class="text-sm text-paper/85">Registration number {site.ssaib.registrationNumber}</p>
-        <p class="mt-1 text-sm">
-          <a class="link" href={site.ssaib.url}>Check our registration on the SSAIB website</a>
-        </p>
-      </div>
+      <!-- The logo links to our entry on the SSAIB website so visitors can check it -->
+      <a href={site.ssaib.url} class="mt-8 inline-block rounded-sm">
+        <SsaibLogo height={52} alt="SSAIB certified: check our registration on the SSAIB website" />
+      </a>
     </div>
 
     <div class="md:col-span-3">
