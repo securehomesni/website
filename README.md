@@ -116,6 +116,12 @@ Top-level links are `nav` in `src/config/site.ts`. The Services and Areas drop-d
 ### Google reviews and the operator line
 The rating, review count and Google profile link are `reviews` in `src/config/site.ts`. Every review mention links there, with the line "Secure Homes NI is operated by Unified Integrated Systems" (from `operator`). Keep the rating and count in step with the Google profile.
 
+### Hikvision and Pyronix logos
+Put the official logo files (from the manufacturers, e.g. their installer portals) in `public/brands/`, then set `logo` for each brand in `brands` in `src/config/site.ts`, e.g. `'/brands/hikvision.svg'`. Until then the names show as text.
+
+### Areas map
+The map in "Areas we cover" is drawn from `src/data/geo.ts`. To put a new town on it, add it to `site.areas` and its longitude and latitude to `towns`.
+
 ### SSAIB logo
 `public/ssaib-certified.svg`, shown through `components/SsaibLogo.astro`. The mark is white, so use it on navy only.
 

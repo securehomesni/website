@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { site, ctaLabel, ctaHref } from '../../config/site';
 import Icon from '../ui/Icon.astro';
 import Placeholder from '../ui/Placeholder.astro';
+import AreasMap from '../AreasMap.astro';
 
 interface Props {
   title?: string;
@@ -17,20 +18,13 @@ const locations = await getCollection('locations');
 const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase() === town.toLowerCase());
 ---
 <section aria-labelledby="areas-title" class="border-y border-line bg-white py-section">
-  <div class="wrap grid gap-12 lg:grid-cols-12">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
     <div class="lg:col-span-5">
       <h2 id="areas-title" class="text-3xl tracking-display">{title}</h2>
       <p class="mt-5 text-lg">
         We cover homes across <Placeholder note="Service area">{site.areaSummary}</Placeholder>, from our base in {site.address.locality}.
       </p>
-      <p class="mt-4 text-muted">
-        Not on the list? We often travel further. Call <a class="link font-semibold" href={site.phone.href}>{site.phone.display}</a> or
-        <a class="link font-semibold" href={ctaHref}>{ctaLabel.toLowerCase()}</a> and we’ll let you know.
-      </p>
-    </div>
-
-    <div class="lg:col-span-7">
-      <ul class="columns-1 gap-8 min-[400px]:columns-2 sm:columns-3" aria-label="Towns we cover">
+      <ul class="mt-8 columns-1 gap-8 min-[400px]:columns-2" aria-label="Towns we cover">
         {site.areas.map((town) => {
           const page = pageFor(town);
           return (
@@ -45,9 +39,17 @@ const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase(
           );
         })}
       </ul>
-      <p class="mt-6">
+      <p class="mt-6 text-muted">
+        Not on the list? We often travel further. Call <a class="link font-semibold" href={site.phone.href}>{site.phone.display}</a> or
+        <a class="link font-semibold" href={ctaHref}>{ctaLabel.toLowerCase()}</a> and we’ll let you know.
+      </p>
+      <p class="mt-4">
         <a href="/areas/" class="link">See all the areas we cover</a>
       </p>
+    </div>
+
+    <div class="lg:col-span-7">
+      <AreasMap />
     </div>
   </div>
 </section>

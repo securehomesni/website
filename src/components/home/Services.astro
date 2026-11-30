@@ -20,6 +20,12 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
   'security-lighting': { src: workLighting, alt: 'Illustration of a home at night, with a motion-sensor floodlight lighting the drive and a camera beside it' },
 };
 
+interface Props {
+  /** Show the "For every system, we do" strip (on the home security page, not the homepage) */
+  showWork?: boolean;
+}
+const { showWork = true } = Astro.props;
+
 const services = (await getCollection('services'))
   .filter((s) => s.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
@@ -73,19 +79,21 @@ const workTypes = [
       })}
     </ul>
 
-    <div class="mt-16 rounded-md border border-line bg-white">
-      <h3 class="border-b border-line px-6 py-4 text-lg">For every system, we do</h3>
-      <ul class="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
-        {workTypes.map((w) => (
-          <li class="bg-white px-6 py-5 sm:last:col-span-2 lg:last:col-span-1">
-            <p class="font-semibold text-navy">{w.title}</p>
-            <p class="mt-1 text-sm text-muted">{w.text}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="rounded-b-md border-t border-line bg-mint px-6 py-4 text-sm">
-        Need a repair, a service or a takeover? <a href={`${servicesBase}/maintenance/`} class="link font-semibold">Repairs, servicing and system takeovers</a>
-      </p>
-    </div>
+    {showWork && (
+      <div class="mt-16 rounded-md border border-line bg-white">
+        <h3 class="border-b border-line px-6 py-4 text-lg">For every system, we do</h3>
+        <ul class="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
+          {workTypes.map((w) => (
+            <li class="bg-white px-6 py-5 sm:last:col-span-2 lg:last:col-span-1">
+              <p class="font-semibold text-navy">{w.title}</p>
+              <p class="mt-1 text-sm text-muted">{w.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="rounded-b-md border-t border-line bg-mint px-6 py-4 text-sm">
+          Need a repair, a service or a takeover? <a href={`${servicesBase}/maintenance/`} class="link font-semibold">Repairs, servicing and system takeovers</a>
+        </p>
+      </div>
+    )}
   </div>
 </section>

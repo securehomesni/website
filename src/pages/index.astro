@@ -7,7 +7,6 @@ import BundleBuilder from '../components/home/BundleBuilder.astro';
 import Properties from '../components/home/Properties.astro';
 import WhyChoose from '../components/home/WhyChoose.astro';
 import Compare from '../components/home/Compare.astro';
-import Process from '../components/home/Process.astro';
 import DirectorQuote from '../components/home/DirectorQuote.astro';
 import Areas from '../components/home/Areas.astro';
 import FinalCta from '../components/home/FinalCta.astro';
@@ -19,14 +18,13 @@ import { site } from '../config/site';
   businessSchema
 >
   <Hero />
-  <Services />
+  <Services showWork={false} />
   <BundleBuilder />
-  <Properties />
   <SystemDemo />
-  <WhyChoose />
+  <Properties />
   <Compare />
-  <Process />
   <DirectorQuote />
   <Areas />
+  <WhyChoose />
   <FinalCta />
 </BaseLayout>

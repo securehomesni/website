@@ -1,7 +1,7 @@
 ---
 /**
  * Individual service pages: /home-security/cctv/ etc.
- * Layout: hero, service overview, our services, system demo, locations, FAQs, final call to action.
+ * Layout: hero, what's included, our services, our process, system demo, locations, FAQs, final call to action.
  * Content comes from the frontmatter of src/content/services/*.md (hero, overview, FAQs).
  */
 import { getCollection } from 'astro:content';
@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceOverview from '../../components/service/ServiceOverview.astro';
 import ServiceWork from '../../components/service/ServiceWork.astro';
+import Process from '../../components/home/Process.astro';
 import SystemDemo from '../../components/home/SystemDemo.astro';
 import Areas from '../../components/home/Areas.astro';
 import Faq from '../../components/home/Faq.astro';
@@ -51,6 +52,7 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
   <ServiceOverview entry={entry} />
 
   <ServiceWork entry={entry} />
+  <Process />
   <SystemDemo title="See it working with the rest of your system" />
   <Areas title="Locations we serve" />
   {entry.data.faqs.length > 0 && (
