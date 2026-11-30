@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site, ctaLabel, ctaHref } from '../config/site';
 import GoogleRating from './GoogleRating.astro';
+import SsaibLogo from './SsaibLogo.astro';
 import Icon from './ui/Icon.astro';
 
 interface Props {
@@ -54,6 +55,7 @@ const { title, points, image, imageAlt, breadcrumbs } = Astro.props;
           </a>
           <a href={ctaHref} class="btn border-paper/70 px-6 text-lg text-white hover:bg-white hover:text-navy">{ctaLabel}</a>
         </div>
+        <SsaibLogo height={44} class="mt-8" />
       </div>
 
       <div class="order-first lg:order-none lg:col-span-6">

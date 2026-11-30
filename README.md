@@ -106,9 +106,18 @@ The homepage hero shows gentle snowfall and a Secure Homes NI sleigh (drawn in `
 `src/data/faqs.ts`. Answers can include links. They appear on the contact page.
 
 ### Photos
-Replace the files in `src/assets/work/` (keep the names, or update the imports in `components/home/Hero.astro`, `components/home/Services.astro` and `pages/about.astro`). The hero photo (`hero.jpg`) should be wide, at least 2400px, with a fairly plain left side where the text sits. Astro's `<Image />` resizes and converts them to modern formats at build time. Upload large originals (at least 1600px wide).
+Replace the files in `src/assets/work/` (keep the names, or update the imports in `components/home/Hero.astro`, `components/home/Services.astro` and `pages/about.astro`; service page photos are set in each service's frontmatter). The security lighting illustration's editable source is `design/security-lighting.svg`. The hero photo (`hero.jpg`) should be wide, at least 2400px, with a fairly plain left side where the text sits. Astro's `<Image />` resizes and converts them to modern formats at build time. Upload large originals (at least 1600px wide).
 
 Write alt text that describes what the photo shows. **Never publish photos showing house numbers, street names, number plates, or where a camera can't see.**
+
+### Navigation
+Top-level links are `nav` in `src/config/site.ts`. The Services and Areas drop-downs fill themselves from `src/content/services/` and `src/content/locations/`, so new pages appear in the menu automatically.
+
+### Google reviews and the operator line
+The rating, review count and Google profile link are `reviews` in `src/config/site.ts`. Every review mention links there, with the line "Secure Homes NI is operated by Unified Integrated Systems" (from `operator`). Keep the rating and count in step with the Google profile.
+
+### SSAIB logo
+`public/ssaib-certified.svg`, shown through `components/SsaibLogo.astro`. The mark is white, so use it on navy only.
 
 ### Logo
 Replace the placeholder SVG in `src/components/Logo.astro` and `public/favicon.svg`, and the social sharing image `public/og-default.png` (1200 × 630).

@@ -1,5 +1,15 @@
 ---
-import { site, nav, ctaLabel } from '../config/site';
+/**
+ * Site header with drop-down menus.
+ * Services and Areas get their sub-links automatically from src/content/services/
+ * and src/content/locations/, so a new page appears in the menu by itself.
+ *
+ * Desktop: each drop-down is a button that shows a panel of links (disclosure pattern).
+ * It opens on click, Enter/Space or Down arrow, and on hover with a mouse; Escape closes it.
+ * Mobile: the menu button shows every link, with sub-links indented under their section.
+ */
+import { getCollection } from 'astro:content';
+import { site, nav, ctaLabel, servicesBase } from '../config/site';
 import Logo from './Logo.astro';
 import Icon from './ui/Icon.astro';
 
@@ -9,6 +19,27 @@ interface Props {
 const { quoteHref = '/contact/#quote' } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+
+type Link = { label: string; href: string };
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const locations = (await getCollection('locations')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const children: Record<string, Link[]> = {
+  [`${servicesBase}/`]: [
+    { label: 'All home security services', href: `${servicesBase}/` },
+    ...services.map((s) => ({ label: s.data.title, href: `${servicesBase}/${s.id}/` })),
+  ],
+  '/areas/': [
+    { label: 'All areas we cover', href: '/areas/' },
+    ...locations.map((l) => ({ label: l.data.name, href: `/areas/${l.id}/` })),
+  ],
+};
+const menu = nav.map((item) => ({ ...item, children: children[item.href] ?? [] }));
+const slug = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, '-');
+
+const topLinkClass =
+  'inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-sm px-2.5 font-medium text-paper/90 hover:text-white hover:underline hover:underline-offset-8';
+const currentClass = 'text-white underline decoration-teal-soft decoration-2 underline-offset-8';
 ---
 <header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-navy text-paper">
   <div class="wrap flex h-(--header-height) items-center justify-between gap-4 xl:gap-6">
@@ -16,16 +47,52 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 
     <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-0.5 xl:gap-1">
-        {nav.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm px-2.5 font-medium text-paper/90 hover:text-white hover:underline hover:underline-offset-8 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-teal-soft aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
-            >
-              {item.label}
-            </a>
-          </li>
+        {menu.map((item) => (
+          item.children.length ? (
+            <li class="relative" data-dropdown>
+              <button
+                type="button"
+                class:list={['group', topLinkClass, isCurrent(item.href) && currentClass]}
+                aria-expanded="false"
+                aria-controls={`nav-${slug(item.label)}`}
+                data-dropdown-toggle
+              >
+                {item.label}
+                <svg class="size-4 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <!-- The padding bridges the gap to the button, so the menu stays open while the mouse moves down -->
+              <div id={`nav-${slug(item.label)}`} class="absolute top-full left-0 z-50 pt-2" hidden data-dropdown-panel>
+                <ul class="on-light w-72 rounded-md border border-line bg-white p-2 text-ink shadow-lg shadow-navy/15">
+                  {item.children.map((child, i) => (
+                    <li class:list={[i === 0 && 'mb-1 border-b border-line pb-1']}>
+                      <a
+                        href={child.href}
+                        aria-current={path === child.href ? 'page' : undefined}
+                        class:list={[
+                          'flex min-h-11 items-center rounded-sm px-3 text-navy hover:bg-mint aria-[current=page]:bg-mint aria-[current=page]:font-semibold',
+                          i === 0 ? 'font-semibold' : 'font-medium',
+                        ]}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class:list={[topLinkClass, isCurrent(item.href) && currentClass]}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
         ))}
       </ul>
     </nav>
@@ -56,18 +123,33 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     </div>
   </div>
 
-  <div id="mobile-menu" class="border-t border-white/10 bg-navy lg:hidden" hidden data-menu>
+  <div id="mobile-menu" class="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-white/10 bg-navy lg:hidden" hidden data-menu>
     <nav aria-label="Main (mobile)" class="wrap py-4">
       <ul class="divide-y divide-white/10">
-        {nav.map((item) => (
-          <li>
+        {menu.map((item) => (
+          <li class="py-1">
             <a
               href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              aria-current={path === item.href ? 'page' : undefined}
               class="flex min-h-12 items-center text-lg font-semibold text-white hover:text-teal-soft aria-[current=page]:text-teal-soft"
             >
               {item.label}
             </a>
+            {item.children.length > 1 && (
+              <ul class="mb-2 border-l border-white/15 pl-4">
+                {item.children.slice(1).map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      aria-current={path === child.href ? 'page' : undefined}
+                      class="flex min-h-11 items-center text-paper/90 hover:text-teal-soft aria-[current=page]:font-semibold aria-[current=page]:text-teal-soft"
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -79,6 +161,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 </header>
 
 <script>
+  /* ---- Mobile menu --------------------------------------------------- */
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
 
@@ -115,4 +198,86 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       if (e.matches) setOpen(false);
     });
   }
+
+  /* ---- Desktop drop-downs -------------------------------------------- */
+  const dropdowns = [...document.querySelectorAll<HTMLElement>('[data-dropdown]')];
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const parts = (item: HTMLElement) => ({
+    button: item.querySelector<HTMLButtonElement>('[data-dropdown-toggle]')!,
+    panel: item.querySelector<HTMLElement>('[data-dropdown-panel]')!,
+  });
+
+  const setDropdown = (item: HTMLElement, open: boolean) => {
+    const { button, panel } = parts(item);
+    button.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  };
+  const closeAll = (except?: HTMLElement) => dropdowns.forEach((d) => d !== except && setDropdown(d, false));
+
+  dropdowns.forEach((item) => {
+    const { button, panel } = parts(item);
+    const links = () => [...panel.querySelectorAll<HTMLAnchorElement>('a')];
+    let closeTimer = 0;
+
+    button.addEventListener('click', (event) => {
+      // With a mouse, hovering has already opened it, so a click keeps it open rather than
+      // toggling it shut. Keyboard presses (detail 0) and taps toggle as normal.
+      const mouseClick = event.detail > 0 && canHover.matches;
+      const open = mouseClick || button.getAttribute('aria-expanded') !== 'true';
+      closeAll(item);
+      setDropdown(item, open);
+    });
+
+    // Down arrow opens the menu and moves to the first link
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        closeAll(item);
+        setDropdown(item, true);
+        links()[0]?.focus();
+      }
+    });
+
+    // Up and down arrows move between links inside the menu
+    panel.addEventListener('keydown', (event) => {
+      const list = links();
+      const index = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+        list[(next + list.length) % list.length]?.focus();
+      }
+    });
+
+    // Escape closes and returns focus to the button
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setDropdown(item, false);
+        button.focus();
+      }
+    });
+
+    // Close when focus moves somewhere outside this menu
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) setDropdown(item, false);
+    });
+
+    // Mouse users: open on hover, with a short delay before closing
+    item.addEventListener('mouseenter', () => {
+      if (!canHover.matches) return;
+      clearTimeout(closeTimer);
+      closeAll(item);
+      setDropdown(item, true);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!canHover.matches) return;
+      closeTimer = window.setTimeout(() => setDropdown(item, false), 200);
+    });
+  });
+
+  // A click anywhere else closes any open menu
+  document.addEventListener('click', (event) => {
+    if (!(event.target as HTMLElement).closest('[data-dropdown]')) closeAll();
+  });
 </script>

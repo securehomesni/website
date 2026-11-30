@@ -17,7 +17,7 @@ export function localBusinessSchema(siteUrl: URL) {
     address.streetAddress = site.address.street;
   }
 
-  const sameAs = [site.social.facebook, site.social.instagram].filter(Boolean);
+  const sameAs = [site.reviews.url, site.social.facebook, site.social.instagram].filter(Boolean);
 
   return {
     '@context': 'https://schema.org',

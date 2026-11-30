@@ -7,7 +7,7 @@ metaDescription: Pyronix wired and wireless home alarms fitted by SSAIB-register
 order: 2
 featured: true
 heroImage: ../../assets/work/work-alarm.jpg
-heroImageAlt: "Placeholder: an alarm keypad mounted beside a front door"
+heroImageAlt: "A woman entering a code on a home alarm keypad by the front door"
 heroPoints:
   - Pyronix wired and wireless alarms, set and unset from your phone
   - Pet-friendly sensors that don't go off when the cat walks past

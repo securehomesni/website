@@ -1,0 +1,24 @@
+---
+/**
+ * SSAIB "Certified" mark. It's white with blue arcs, so only use it on navy backgrounds.
+ * File: public/ssaib-certified.svg (supplied by SSAIB; don't alter the mark).
+ */
+import { site } from '../config/site';
+
+interface Props {
+  class?: string;
+  /** Height in pixels; width keeps the mark's proportions */
+  height?: number;
+}
+const { class: className = '', height = 48 } = Astro.props;
+const width = Math.round((height * 327.96) / 182.17);
+---
+<img
+  src="/ssaib-certified.svg"
+  alt={`SSAIB certified, registration number ${site.ssaib.registrationNumber}`}
+  width={width}
+  height={height}
+  loading="lazy"
+  decoding="async"
+  class={className}
+/>

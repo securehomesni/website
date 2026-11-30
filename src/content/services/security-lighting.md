@@ -7,7 +7,7 @@ metaDescription: LED security lights and floodlights with motion sensors, fitted
 order: 3
 featured: true
 heroImage: ../../assets/work/work-lighting.jpg
-heroImageAlt: "Placeholder: an LED security light above a driveway at dusk"
+heroImageAlt: "Illustration of a home at night, with a motion-sensor floodlight lighting the drive and a camera beside it"
 heroPoints:
   - LED lights with motion sensors for your doors, drive and garden
   - Set up to work with your CCTV for clearer night-time pictures

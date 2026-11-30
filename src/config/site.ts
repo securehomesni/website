@@ -14,8 +14,9 @@
 
 export const site = {
   name: 'Secure Homes NI', // PLACEHOLDER: trading name exactly as on Google Business Profile
-  // The company behind the brand, shown in the footer
-  tradingAs: {
+  // The company that operates Secure Homes NI. Shown in the footer, privacy policy,
+  // about page and beside every Google reviews mention.
+  operator: {
     name: 'Unified Integrated Systems',
     url: 'https://www.unified-is.com/',
   },
@@ -74,7 +75,7 @@ export const site = {
     platform: 'Google',
     rating: '4.9', // PLACEHOLDER: never publish a rating you can't link to
     count: '120', // PLACEHOLDER
-    url: 'https://www.google.com/maps', // PLACEHOLDER: the Google Business Profile reviews link
+    url: 'https://maps.google.com/?cid=919859653801671580&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA&hl=en-GB&source=apiv3',
   },
 
   // "Why customers choose us" on the homepage. Keep each one concrete and provable.

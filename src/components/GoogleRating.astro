@@ -3,6 +3,8 @@
  * Google reviews rating, linking to the Google Business Profile reviews.
  * Rating, count and link: `reviews` in src/config/site.ts. Never publish a figure you can't link to.
  * Uses text rather than Google's logo, which needs Google's permission to use.
+ * The line underneath explains that the business is operated by Unified Integrated Systems,
+ * so visitors understand why that name may appear on the Google profile.
  */
 import { site } from '../config/site';
 import Placeholder from './ui/Placeholder.astro';
@@ -14,6 +16,7 @@ const { tone = 'light' } = Astro.props;
 const dark = tone === 'dark';
 const rating = Number(site.reviews.rating);
 ---
+<div>
 <a
   href={site.reviews.url}
   class:list={[
@@ -40,6 +43,10 @@ const rating = Number(site.reviews.rating);
     </Placeholder>
   </span>
   <span class:list={['text-sm underline underline-offset-4 group-hover:decoration-2', dark ? 'text-teal-soft' : 'text-teal-ink']}>
-    Read our reviews
+    Read our reviews on Google
   </span>
 </a>
+<p class:list={['mt-1 text-xs', dark ? 'text-paper/75' : 'text-muted']}>
+  {site.name} is operated by {site.operator.name}.
+</p>
+</div>

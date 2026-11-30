@@ -3,8 +3,9 @@
  * Hero: navy, full width, with a photo behind a navy overlay.
  * A short headline, one supporting line, the two main actions and trust facts.
  *
- * PHOTO: replace src/assets/work/hero.jpg with a real, wide photo (at least 2400px wide).
- * Choose one where the left side is fairly plain, as the text sits there.
+ * PHOTO: src/assets/work/hero.jpg (Scrabo Tower, Newtownards). On wide screens the text sits on
+ * the right so the tower stays visible on the left; if you change the photo, choose one whose
+ * right-hand side is fairly plain, or move the text back (lg:ml-auto below) and flip the overlay.
  * Never show a house number, street name or number plate.
  * A still photo is used rather than video: WCAG and the brief rule out autoplaying media.
  */
@@ -13,6 +14,7 @@ import { site, ctaLabel, ctaHref } from '../../config/site';
 import Icon from '../ui/Icon.astro';
 import Placeholder from '../ui/Placeholder.astro';
 import Christmas from './Christmas.astro';
+import SsaibLogo from '../SsaibLogo.astro';
 import heroPhoto from '../../assets/work/hero.jpg';
 ---
 <section aria-labelledby="hero-title" class="on-dark relative isolate overflow-hidden bg-navy text-paper">
@@ -23,14 +25,14 @@ import heroPhoto from '../../assets/work/hero.jpg';
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 -z-20 h-full w-full object-cover"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[30%_40%]"
   />
   <!-- Keeps text readable over any photo: solid on small screens, fading to the right on large ones -->
-  <div class="absolute inset-0 -z-10 bg-navy/85 lg:bg-transparent lg:bg-linear-to-r lg:from-navy lg:from-40% lg:via-navy/85 lg:to-navy/40" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-navy/80 lg:bg-transparent lg:bg-linear-to-l lg:from-navy lg:from-35% lg:via-navy/80 lg:via-55% lg:to-navy/10" aria-hidden="true"></div>
   <Christmas />
 
   <div class="wrap flex min-h-[32rem] items-center py-16 md:py-20 lg:min-h-[40rem] lg:py-24">
-    <div class="max-w-2xl">
+    <div class="max-w-2xl lg:ml-auto lg:max-w-[36rem]">
       <h1 id="hero-title" class="max-w-[12ch] text-display font-bold tracking-display text-white">
         Your home, properly protected.
       </h1>
@@ -57,9 +59,15 @@ import heroPhoto from '../../assets/work/hero.jpg';
           <span>Based in {site.address.locality}</span>
         </li>
         <li class="flex items-center gap-2.5"><Icon name="check" class="text-teal-soft" />
-          <span><Placeholder note="Real Google rating and count">Rated {site.reviews.rating} out of 5 on {site.reviews.platform}</Placeholder></span>
+          <a href={site.reviews.url} class="link">
+            <Placeholder note="Real Google rating and count">Rated {site.reviews.rating} out of 5 on {site.reviews.platform}</Placeholder>
+          </a>
         </li>
       </ul>
+      <div class="mt-6 flex items-center gap-5">
+        <SsaibLogo height={44} />
+        <p class="text-xs text-paper/75">{site.name} is operated by {site.operator.name}.</p>
+      </div>
     </div>
   </div>
 </section>

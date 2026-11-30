@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { site, nav, legalNav, servicesBase } from '../config/site';
 import Logo from './Logo.astro';
+import SsaibLogo from './SsaibLogo.astro';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
@@ -13,7 +14,7 @@ const year = new Date().getFullYear();
       <p class="mt-4 max-w-xs text-sm text-paper/85">{site.description}</p>
 
       <div class="mt-8 border-l-2 border-teal-soft pl-4">
-        <p class="font-semibold">SSAIB registered installer</p>
+        <SsaibLogo height={52} />
         <p class="text-sm text-paper/85">Registration number {site.ssaib.registrationNumber}</p>
         <p class="mt-1 text-sm">
           <a class="link" href={site.ssaib.url}>Check our registration on the SSAIB website</a>
@@ -66,7 +67,7 @@ const year = new Date().getFullYear();
   <div class="bg-navy-deep">
     <div class="wrap flex flex-col gap-3 py-6 text-sm text-paper/85 md:flex-row md:items-center md:justify-between">
       <p>
-        &copy; {year} {site.name}, trading as <a class="link" href={site.tradingAs.url}>{site.tradingAs.name}</a>.
+        &copy; {year} {site.name}, operated by <a class="link" href={site.operator.url}>{site.operator.name}</a>.
       </p>
       <ul class="flex shrink-0 flex-wrap gap-x-6 gap-y-1">
         {legalNav.map((item) => (
