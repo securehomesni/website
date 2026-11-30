@@ -136,16 +136,19 @@ All in **`src/styles/global.css`** inside `@theme`. Tailwind turns each token in
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `navy` | #142D4E | Headings, footer, dark UI |
-| `teal` | #168C86 | Brand accent for **large text, icons and rules only** (3.8:1) |
-| `teal-ink` | #0E6B66 | Links, small accent text, button fills (5.9:1; white on it 6.3:1) |
-| `teal-soft` | #7FD6CF | Accent on navy (8.2:1) |
-| `paper` | #F8F7F3 | Page background |
-| `mint` | #E8F7F0 | Quiet section backgrounds |
-| `ink` | #29343D | Body text |
-| `muted` | #4E5963 | Secondary text (6.7:1) |
-| `line` / `line-strong` | #DCDFD8 / #7D8790 | Dividers / form borders (3.4:1) |
+| `navy` | #142638 | Header, hero, footer, headings |
+| `emerald` | #16835D | Brand accent and button fills (white text on it 4.7:1) |
+| `emerald-ink` | #126E4B | Links and small green text (5.8:1) |
+| `emerald-soft` | #6FD9AA | Green text and icons on navy (8.9:1) |
+| `paper` | #F5F6F2 | Page background |
+| `white` | #FFFFFF | Cards and panels |
+| `mint` | #E6F3EC | Quiet section backgrounds |
+| `ink` | #263238 | Body text (charcoal) |
+| `muted` | #4F5B62 | Secondary text (6.4:1) |
+| `line` / `line-strong` | #DDE0DA / #7A858C | Dividers / form borders (3.5:1) |
 | `error` | #B42318 | Error text and borders |
+
+The previous navy and teal palette is saved on the `palette-navy-teal` branch, with its values and how to switch back in `design/palettes.md`.
 
 - **Type:** Schibsted Grotesk (variable), self-hosted via `@fontsource-variable/schibsted-grotesk`, so no requests go to Google. Scale: `text-xs` → `text-display`.
 - **Spacing:** `py-section` for vertical section rhythm, `.wrap` for the page container and gutters.

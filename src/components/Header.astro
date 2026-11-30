@@ -39,7 +39,7 @@ const slug = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, '-');
 
 const topLinkClass =
   'inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-sm px-2.5 font-medium text-paper/90 hover:text-white hover:underline hover:underline-offset-8';
-const currentClass = 'text-white underline decoration-teal-soft decoration-2 underline-offset-8';
+const currentClass = 'text-white underline decoration-emerald-soft decoration-2 underline-offset-8';
 ---
 <header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-navy text-paper">
   <div class="wrap flex h-(--header-height) items-center justify-between gap-4 xl:gap-6">
@@ -100,9 +100,9 @@ const currentClass = 'text-white underline decoration-teal-soft decoration-2 und
     <div class="flex items-center gap-2">
       <a
         href={site.phone.href}
-        class="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-sm px-2 font-semibold text-white hover:text-teal-soft md:inline-flex lg:hidden xl:inline-flex"
+        class="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-sm px-2 font-semibold text-white hover:text-emerald-soft md:inline-flex lg:hidden xl:inline-flex"
       >
-        <Icon name="phone" class="text-teal-soft" />
+        <Icon name="phone" class="text-emerald-soft" />
         <span><span class="sr-only">Call us on </span>{site.phone.display}</span>
       </a>
       <a href={quoteHref} class="btn btn-on-dark hidden min-h-11 py-2 sm:inline-flex">{ctaLabel}</a>
@@ -131,7 +131,7 @@ const currentClass = 'text-white underline decoration-teal-soft decoration-2 und
             <a
               href={item.href}
               aria-current={path === item.href ? 'page' : undefined}
-              class="flex min-h-12 items-center text-lg font-semibold text-white hover:text-teal-soft aria-[current=page]:text-teal-soft"
+              class="flex min-h-12 items-center text-lg font-semibold text-white hover:text-emerald-soft aria-[current=page]:text-emerald-soft"
             >
               {item.label}
             </a>
@@ -142,7 +142,7 @@ const currentClass = 'text-white underline decoration-teal-soft decoration-2 und
                     <a
                       href={child.href}
                       aria-current={path === child.href ? 'page' : undefined}
-                      class="flex min-h-11 items-center text-paper/90 hover:text-teal-soft aria-[current=page]:font-semibold aria-[current=page]:text-teal-soft"
+                      class="flex min-h-11 items-center text-paper/90 hover:text-emerald-soft aria-[current=page]:font-semibold aria-[current=page]:text-emerald-soft"
                     >
                       {child.label}
                     </a>

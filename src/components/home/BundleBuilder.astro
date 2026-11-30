@@ -129,7 +129,7 @@ const homeTypes = [
             <h3 class="text-xl">Bundle summary</h3>
             <div aria-live="polite" aria-atomic="true">
               <ul class="mt-4 space-y-2 border-b border-line pb-5" data-lines>
-                {initial.lines.map((line) => <li class="flex gap-2"><span aria-hidden="true" class="text-teal-ink">✓</span>{line}</li>)}
+                {initial.lines.map((line) => <li class="flex gap-2"><span aria-hidden="true" class="text-emerald-ink">✓</span>{line}</li>)}
               </ul>
               <p class="mt-5 flex items-baseline gap-3">
                 <span class="text-[clamp(3.5rem,2.5rem+4vw,5rem)] font-bold leading-none tracking-display text-navy" data-percent>
@@ -197,7 +197,7 @@ const homeTypes = [
           li.className = 'flex gap-2';
           if (result.lines.length) {
             const tick = document.createElement('span');
-            tick.className = 'text-teal-ink';
+            tick.className = 'text-emerald-ink';
             tick.setAttribute('aria-hidden', 'true');
             tick.textContent = '✓';
             li.append(tick);

@@ -13,21 +13,24 @@
    so they can also be used directly with var() in plain CSS. */
 @theme static {
   /* ---- Colour -------------------------------------------------------------
-     Contrast ratios are measured against paper (#F8F7F3) unless noted.
-     Only teal-ink, navy, ink and muted are safe for normal-size text.     */
+     Navy and emerald palette (November 2026).
+     The previous navy and teal palette is saved on the `palette-navy-teal` branch;
+     its values are listed in design/palettes.md.
+     Contrast ratios are measured against paper (#f5f6f2) unless noted.
+     Only emerald-ink, navy, ink and muted are safe for normal-size text.     */
   --color-*: initial;
   --color-white: #ffffff;
-  --color-navy: #142d4e;        /* headings, footer, dark UI. 12.9:1 */
-  --color-navy-deep: #0d1f37;   /* footer base strip */
-  --color-teal: #168c86;        /* brand accent: large text, icons, rules only. 3.8:1 */
-  --color-teal-ink: #0e6b66;    /* links, small accent text, button fills. 5.9:1, white on it 6.3:1 */
-  --color-teal-soft: #7fd6cf;   /* accent on navy backgrounds. 8.2:1 on navy */
-  --color-paper: #f8f7f3;       /* main background */
-  --color-mint: #e8f7f0;        /* quiet section backgrounds */
-  --color-ink: #29343d;         /* body text. 11.9:1 */
-  --color-muted: #4e5963;       /* secondary text. 6.7:1 */
-  --color-line: #dcdfd8;        /* decorative dividers (not relied on for meaning) */
-  --color-line-strong: #7d8790; /* form control borders. 3.4:1, passes 1.4.11 */
+  --color-navy: #142638;        /* headings, header, hero, footer. 14.2:1 */
+  --color-navy-deep: #0c1825;   /* footer base strip */
+  --color-emerald: #16835d;     /* brand accent and button fills. White text on it 4.7:1. As text on paper 4.4:1, so large text only */
+  --color-emerald-ink: #126e4b; /* links and small green text. 5.8:1, white on it 6.3:1 */
+  --color-emerald-soft: #6fd9aa; /* green text and icons on navy. 8.9:1 on navy */
+  --color-paper: #f5f6f2;       /* main background */
+  --color-mint: #e6f3ec;        /* quiet section backgrounds */
+  --color-ink: #263238;         /* body text (charcoal). 12.1:1 */
+  --color-muted: #4f5b62;       /* secondary text. 6.4:1 */
+  --color-line: #dde0da;        /* decorative dividers (not relied on for meaning) */
+  --color-line-strong: #7a858c; /* form control borders. 3.4:1, passes 1.4.11 */
   --color-error: #b42318;       /* 6.1:1 */
   --color-error-tint: #fdf1ef;
 
@@ -114,18 +117,18 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-teal-ink);
+    outline: 3px solid var(--color-emerald-ink);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   .on-dark :focus-visible {
-    outline-color: var(--color-teal-soft);
+    outline-color: var(--color-emerald-soft);
   }
 
   /* A light panel inside a dark section (e.g. the form) goes back to light-background colours */
   .on-dark .on-light :focus-visible {
-    outline-color: var(--color-teal-ink);
+    outline-color: var(--color-emerald-ink);
   }
 
   ::selection {
@@ -191,7 +194,7 @@
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   }
   .btn-primary {
-    background-color: var(--color-teal-ink);
+    background-color: var(--color-emerald);
     color: var(--color-white);
   }
   .btn-primary:hover {
@@ -206,12 +209,14 @@
     background-color: var(--color-navy);
     color: var(--color-white);
   }
+  /* Emerald with white text on navy, as in the brand mock-up (button edge 3.3:1 against navy) */
   .btn-on-dark {
-    background-color: var(--color-teal-soft);
-    color: var(--color-navy);
+    background-color: var(--color-emerald);
+    color: var(--color-white);
   }
   .btn-on-dark:hover {
     background-color: var(--color-white);
+    color: var(--color-navy);
   }
   .btn[disabled] {
     opacity: 0.7;
@@ -220,7 +225,7 @@
 
   /* Links ---------------------------------------------------------------- */
   .link {
-    color: var(--color-teal-ink);
+    color: var(--color-emerald-ink);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -230,13 +235,13 @@
     text-decoration-thickness: 2px;
   }
   .on-dark .link {
-    color: var(--color-teal-soft);
+    color: var(--color-emerald-soft);
   }
   .on-dark .link:hover {
     color: var(--color-white);
   }
   .on-dark .on-light .link {
-    color: var(--color-teal-ink);
+    color: var(--color-emerald-ink);
   }
   .on-dark .on-light .link:hover {
     color: var(--color-navy);
@@ -300,7 +305,7 @@
     width: 1.375rem;
     height: 1.375rem;
     flex: none;
-    accent-color: var(--color-teal-ink);
+    accent-color: var(--color-emerald-ink);
   }
 
   /* FAQ disclosure ------------------------------------------------------- */
@@ -327,8 +332,8 @@
     width: 0.75rem;
     height: 0.75rem;
     margin-right: 0.25rem;
-    border-right: 2px solid var(--color-teal-ink);
-    border-bottom: 2px solid var(--color-teal-ink);
+    border-right: 2px solid var(--color-emerald-ink);
+    border-bottom: 2px solid var(--color-emerald-ink);
     transform: translateY(-25%) rotate(45deg);
     transition: transform 150ms ease;
   }
@@ -336,7 +341,7 @@
     transform: translateY(25%) rotate(-135deg);
   }
   .faq-item summary:hover {
-    color: var(--color-teal-ink);
+    color: var(--color-emerald-ink);
   }
 
   /* Long-form content (service, area and legal pages) --------------- */
@@ -368,10 +373,10 @@
     margin-top: 0.4em;
   }
   .prose-content li::marker {
-    color: var(--color-teal);
+    color: var(--color-emerald);
   }
   .prose-content a {
-    color: var(--color-teal-ink);
+    color: var(--color-emerald-ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -385,7 +390,7 @@
   }
   .prose-content blockquote {
     padding-left: 1.25rem;
-    border-left: 3px solid var(--color-teal);
+    border-left: 3px solid var(--color-emerald);
     color: var(--color-muted);
   }
   .prose-content table {

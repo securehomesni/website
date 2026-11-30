@@ -15,11 +15,11 @@ const brand = site.brands.find((b) => b.service === Astro.props.service);
     {brand.logo ? (
       <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
         <img src={brand.logo} alt={`${brand.name} logo`} class="h-9 w-auto" loading="lazy" decoding="async" />
-        <p class="text-lg font-semibold text-teal-ink">{brand.role}</p>
+        <p class="text-lg font-semibold text-emerald-ink">{brand.role}</p>
       </div>
     ) : (
       <p class="shrink-0 text-2xl font-bold tracking-display text-navy">
-        {brand.name} <span class="font-semibold text-teal-ink">{brand.role}</span>
+        {brand.name} <span class="font-semibold text-emerald-ink">{brand.role}</span>
       </p>
     )}
     <p class="text-muted">{brand.text}</p>

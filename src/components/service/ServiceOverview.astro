@@ -33,7 +33,7 @@ const { summary, overview } = entry.data;
     <ul class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {overview.included.map((item) => (
         <li class="flex gap-3">
-          <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-sm bg-mint text-teal-ink" aria-hidden="true">
+          <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-sm bg-mint text-emerald-ink" aria-hidden="true">
             <Icon name="check" class="size-4" />
           </span>
           <div>
@@ -48,7 +48,7 @@ const { summary, overview } = entry.data;
 
     <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
       {overview.note && (
-        <aside aria-labelledby="note-title" class="rounded-md border border-line border-l-4 border-l-teal bg-white p-6 md:p-8 lg:col-span-7">
+        <aside aria-labelledby="note-title" class="rounded-md border border-line border-l-4 border-l-emerald bg-white p-6 md:p-8 lg:col-span-7">
           <h3 id="note-title" class="text-xl">{overview.note.title}</h3>
           <p class="prose-content mt-3" set:html={overview.note.text} />
         </aside>

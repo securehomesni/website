@@ -29,7 +29,7 @@ const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase(
           const page = pageFor(town);
           return (
             <li class="flex min-h-11 break-inside-avoid items-center gap-2 border-b border-line">
-              <Icon name="pin" class="text-teal" />
+              <Icon name="pin" class="text-emerald" />
               {page ? (
                 <a href={`/areas/${page.id}/`} class="link font-semibold">{town}</a>
               ) : (

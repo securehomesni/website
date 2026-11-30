@@ -34,9 +34,9 @@ const dark = tone === 'dark';
 
       {dark && (
         <ul class="mt-8 space-y-2.5 text-paper/90">
-          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-teal-soft" />A fixed written quote, with no pressure to decide</li>
-          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-teal-soft" />Local, SSAIB-registered engineers</li>
-          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-teal-soft" />Takeovers, repairs and servicing for systems we didn’t install</li>
+          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-emerald-soft" />A fixed written quote, with no pressure to decide</li>
+          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-emerald-soft" />Local, SSAIB-registered engineers</li>
+          <li class="flex gap-2.5"><Icon name="check" class="mt-1 text-emerald-soft" />Takeovers, repairs and servicing for systems we didn’t install</li>
         </ul>
       )}
 
@@ -48,15 +48,15 @@ const dark = tone === 'dark';
               href={site.phone.href}
               class:list={[
                 'inline-flex min-h-11 items-center gap-3 text-xl font-bold',
-                dark ? 'text-white hover:text-teal-soft' : 'text-navy hover:text-teal-ink',
+                dark ? 'text-white hover:text-emerald-soft' : 'text-navy hover:text-emerald-ink',
               ]}
             >
-              <Icon name="phone" class={dark ? 'text-teal-soft' : 'text-teal'} />
+              <Icon name="phone" class={dark ? 'text-emerald-soft' : 'text-emerald'} />
               <span><span class="sr-only">Call </span>{site.phone.display}</span>
             </a>
           </li>
           <li class:list={['flex gap-3', dark ? 'text-paper/85' : 'text-muted']}>
-            <Icon name="clock" class={`mt-1 ${dark ? 'text-teal-soft' : 'text-teal-ink'}`} />
+            <Icon name="clock" class={`mt-1 ${dark ? 'text-emerald-soft' : 'text-emerald-ink'}`} />
             <span>
               {site.hours.map((h) => <span class="block">{h.days}: {h.time}</span>)}
             </span>
