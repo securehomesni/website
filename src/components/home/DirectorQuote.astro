@@ -2,7 +2,7 @@
 /**
  * A quote from the director, with a portrait. The name and company sit over the photo.
  * Wording, name and role: `director` in src/config/site.ts.
- * PHOTO: replace src/assets/work/aaron.jpg with a real portrait (portrait shape, at least 1200 × 1500).
+ * PHOTO: src/assets/work/aaron.jpg, cropped to a 4:5 portrait.
  */
 import { Image } from 'astro:assets';
 import { site } from '../../config/site';
@@ -17,7 +17,7 @@ const { director } = site;
     <figure class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
       <Image
         src={portrait}
-        alt="Placeholder: portrait of Aaron Ashton"
+        alt="Aaron Ashton standing beside a Unified Integrated Systems van"
         widths={[360, 560, 800]}
         sizes="(min-width: 76rem) 26rem, (min-width: 64rem) 34vw, (min-width: 30rem) 24rem, 100vw"
         class="col-start-1 row-start-1 aspect-[4/5] w-full max-w-sm rounded-md object-cover lg:col-[1/6] lg:max-w-none"

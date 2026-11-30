@@ -6,8 +6,8 @@ metaTitle: CCTV Systems for Homes in Belfast and Northern Ireland
 metaDescription: Hikvision CCTV systems for homes, fitted by local SSAIB-registered specialists. HD cameras, phone viewing and privacy-aware positioning.
 order: 1
 featured: true
-heroImage: ../../assets/work/work-cctv.jpg
-heroImageAlt: "Placeholder: a dome camera fitted neatly under the eaves of a gable wall"
+heroImage: ../../assets/work/cctv-hero.jpg
+heroImageAlt: "A Hikvision turret camera fitted to the stone wall of a rural home, with fields behind"
 heroPoints:
   - Hikvision HD and 4K cameras, viewable on your phone
   - Positioned to cover your home, not your neighbours'
