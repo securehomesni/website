@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfc8bb"/><stop offset="0.6" stop-color="#e2dccf"/><stop offset="1" stop-color="#cfc8bb"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1f37"/><stop offset="1" stop-color="#2c4a6e"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c3a63"/><stop offset="1" stop-color="#142d4e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- hallway wall -->
+  <rect width="1600" height="1200" fill="url(#wall)"/>
+
+  <!-- front door on the right -->
+  <rect x="1050" y="0" width="550" height="1200" fill="#13615d"/>
+  <rect x="1090" y="0" width="510" height="1200" fill="#168c86"/>
+  <rect x="1150" y="60" width="390" height="300" rx="10" fill="url(#night)"/>
+  <circle cx="1440" cy="140" r="26" fill="#f1eedd"/>
+  <g fill="#f8f7f3"><circle cx="1220" cy="120" r="3"/><circle cx="1320" cy="220" r="2.4"/><circle cx="1490" cy="290" r="2"/></g>
+  <rect x="1150" y="430" width="390" height="320" rx="10" fill="none" stroke="#13615d" stroke-width="14"/>
+  <rect x="1150" y="820" width="390" height="330" rx="10" fill="none" stroke="#13615d" stroke-width="14"/>
+  <rect x="1110" y="700" width="24" height="120" rx="12" fill="#d9b26a"/>
+
+  <!-- alarm keypad -->
+  <rect x="250" y="260" width="520" height="620" rx="36" fill="#f8f7f3" stroke="#b9b3a8" stroke-width="6"/>
+  <rect x="300" y="310" width="420" height="160" rx="14" fill="#1f2a33"/>
+  <text x="510" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700" fill="#7fd6cf">ALARM SET</text>
+  <text x="510" y="430" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" fill="#cfc8bb">Goodnight</text>
+  <circle cx="320" cy="505" r="11" fill="#168c86"/>
+  <circle cx="356" cy="505" r="11" fill="#d9d4c7"/>
+  <g fill="#e2dccf" stroke="#b9b3a8" stroke-width="3">
+    <rect x="320" y="540" width="110" height="64" rx="12"/><rect x="455" y="540" width="110" height="64" rx="12"/><rect x="590" y="540" width="110" height="64" rx="12"/>
+    <rect x="320" y="622" width="110" height="64" rx="12"/><rect x="455" y="622" width="110" height="64" rx="12"/><rect x="590" y="622" width="110" height="64" rx="12"/>
+    <rect x="320" y="704" width="110" height="64" rx="12"/><rect x="455" y="704" width="110" height="64" rx="12"/><rect x="590" y="704" width="110" height="64" rx="12"/>
+    <rect x="320" y="786" width="110" height="64" rx="12"/><rect x="455" y="786" width="110" height="64" rx="12"/><rect x="590" y="786" width="110" height="64" rx="12"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" fill="#29343d" text-anchor="middle">
+    <text x="375" y="583">1</text><text x="510" y="583">2</text><text x="645" y="583">3</text>
+    <text x="375" y="665">4</text><text x="510" y="665">5</text><text x="645" y="665">6</text>
+    <text x="375" y="747">7</text><text x="645" y="747">9</text>
+    <text x="375" y="829">✱</text><text x="510" y="829">0</text><text x="645" y="829">#</text>
+  </g>
+  <!-- the key being pressed -->
+  <rect x="455" y="704" width="110" height="64" rx="12" fill="#7fd6cf" stroke="#168c86" stroke-width="4"/>
+  <text x="510" y="747" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" fill="#142d4e">8</text>
+  <g fill="none" stroke="#168c86" stroke-width="6" stroke-linecap="round">
+    <path d="M430 690q-20 46 0 92"/><path d="M590 690q20 46 0 92"/>
+  </g>
+
+  <!-- hand and sleeve reaching in from the bottom right -->
+  <path d="M1600 820 1110 990 1170 1200H1600Z" fill="url(#sleeve)"/>
+  <path d="M1110 990 1170 1200" stroke="#2a4d7a" stroke-width="26" stroke-linecap="round"/>
+  <g stroke-linecap="round" fill="none">
+    <!-- curled fingers -->
+    <path d="M1030 1040 960 1020" stroke="#d29f7d" stroke-width="46"/>
+    <path d="M1025 995 950 972" stroke="#d8a888" stroke-width="48"/>
+    <path d="M1020 950 945 925" stroke="#dfb192" stroke-width="50"/>
+    <!-- pointing finger -->
+    <path d="M1010 900 532 742" stroke="#e6bd9d" stroke-width="54"/>
+    <!-- thumb -->
+    <path d="M1085 925 1015 880" stroke="#dcac8b" stroke-width="44"/>
+  </g>
+  <!-- back of the hand -->
+  <ellipse cx="1075" cy="975" rx="105" ry="92" transform="rotate(-18 1075 975)" fill="#e6bd9d"/>
+  <!-- fingernail -->
+  <path d="M542 732 566 740" stroke="#f3d7c3" stroke-width="22" stroke-linecap="round"/>
+</svg>

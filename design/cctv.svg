@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1f37"/><stop offset="0.75" stop-color="#1f3a5e"/><stop offset="1" stop-color="#2c4a6e"/>
+    </linearGradient>
+    <linearGradient id="view" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fd6cf" stop-opacity="0.45"/><stop offset="1" stop-color="#7fd6cf" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a4552"/><stop offset="1" stop-color="#1a222a"/>
+    </linearGradient>
+    <radialGradient id="ir" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b8" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bricks" width="200" height="100" patternUnits="userSpaceOnUse">
+      <rect width="200" height="100" fill="#5b4a4a"/>
+      <rect x="4" y="4" width="192" height="42" rx="3" fill="#8a6156"/>
+      <rect x="-96" y="54" width="192" height="42" rx="3" fill="#7d574e"/>
+      <rect x="104" y="54" width="192" height="42" rx="3" fill="#946a5d"/>
+    </pattern>
+  </defs>
+
+  <!-- night sky and trees on the right -->
+  <rect width="1600" height="1200" fill="url(#sky)"/>
+  <g fill="#f8f7f3"><circle cx="1330" cy="420" r="2.6"/><circle cx="1480" cy="520" r="2"/><circle cx="1400" cy="660" r="1.8"/><circle cx="1540" cy="360" r="2.2"/></g>
+  <g fill="#1d3328"><ellipse cx="1420" cy="1040" rx="260" ry="240"/><ellipse cx="1560" cy="900" rx="140" ry="260"/><rect x="1380" y="900" width="18" height="300" fill="#16261e"/></g>
+
+  <!-- brick wall -->
+  <rect x="0" y="230" width="1180" height="970" fill="url(#bricks)"/>
+  <rect x="1160" y="230" width="20" height="970" fill="#4a3b3b"/>
+
+  <!-- soffit and fascia above -->
+  <path d="M0 0h1300v230H0Z" fill="#29343d"/>
+  <path d="M0 200h1320l-30 60H0Z" fill="#3d4754"/>
+  <g stroke="#232c34" stroke-width="10"><path d="M160 0v200M420 0v200M680 0v200M940 0v200M1200 0v200"/></g>
+
+  <!-- camera's field of view -->
+  <path d="M880 610 1600 330v620Z" fill="url(#view)"/>
+
+  <!-- turret camera -->
+  <ellipse cx="600" cy="640" rx="170" ry="175" fill="#1c242b"/>
+  <ellipse cx="610" cy="640" rx="150" ry="155" fill="#29343d"/>
+  <circle cx="720" cy="610" r="190" fill="url(#dome)"/>
+  <circle cx="760" cy="600" r="150" fill="#10171d"/>
+  <rect x="680" y="520" width="170" height="110" rx="14" fill="#1f2a33" stroke="#3d4754" stroke-width="6"/>
+  <circle cx="765" cy="575" r="34" fill="#0a0f14" stroke="#4b5661" stroke-width="6"/>
+  <circle cx="776" cy="564" r="10" fill="#7fd6cf"/>
+  <rect x="705" y="650" width="120" height="44" rx="10" fill="#1f2a33"/>
+  <circle cx="742" cy="672" r="14" fill="#fff3b8"/>
+  <circle cx="790" cy="672" r="14" fill="#fff3b8"/>
+  <circle cx="766" cy="672" r="70" fill="url(#ir)"/>
+  <path d="M600 470q60-40 150-40" fill="none" stroke="#4b5661" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- recording badge -->
+  <rect x="980" y="300" width="150" height="58" rx="29" fill="#b42318"/>
+  <circle cx="1014" cy="329" r="11" fill="#f8f7f3"/>
+  <text x="1076" y="341" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="700" fill="#f8f7f3">REC</text>
+</svg>

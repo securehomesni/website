@@ -9,14 +9,14 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { servicesBase } from '../../config/site';
 import type { ImageMetadata } from 'astro';
-import workCctv from '../../assets/work/work-cctv.jpg';
-import workAlarm from '../../assets/work/work-alarm.jpg';
+import workCctv from '../../assets/work/work-cctv-graphic.jpg';
+import workAlarm from '../../assets/work/work-alarm-graphic.jpg';
 import workLighting from '../../assets/work/work-lighting.jpg';
 
 // Photo and alt text for each featured service, by file name in src/content/services/
 const photos: Record<string, { src: ImageMetadata; alt: string }> = {
-  cctv: { src: workCctv, alt: 'A black turret CCTV camera fitted to a brick wall under a soffit' },
-  'intruder-alarms': { src: workAlarm, alt: 'A woman entering a code on a home alarm keypad by the front door' },
+  cctv: { src: workCctv, alt: 'Illustration of a turret CCTV camera on a brick wall at night, recording' },
+  'intruder-alarms': { src: workAlarm, alt: 'Illustration of a hand setting a home alarm on a keypad by the front door' },
   'security-lighting': { src: workLighting, alt: 'Illustration of a home at night, with a motion-sensor floodlight lighting the drive and a camera beside it' },
 };
 
