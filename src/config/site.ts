@@ -88,13 +88,14 @@ export const site = {
     { title: 'Excellent aftercare', text: 'Help on the phone when you need it, servicing plans, and the same local team looking after your system for years.' },
   ],
 
-  // Equipment brands we specialise in.
+  // Equipment brands we specialise in, shown on the service page named in `service`
+  // (the file name in src/content/services/).
   // LOGOS: put the official logo files from Hikvision and Pyronix (e.g. from their installer or
   // partner portals) in public/brands/ and set `logo` to the path, e.g. '/brands/hikvision.svg'.
   // Until a logo is set, the brand name shows as text. Use the manufacturers' own files only.
   brands: [
-    { name: 'Hikvision', role: 'CCTV specialists', logo: '', text: 'HD and 4K cameras and recorders, with the Hik-Connect app on your phone.' }, // PLACEHOLDER: logo
-    { name: 'Pyronix', role: 'intruder alarm specialists', logo: '', text: 'Wired and wireless alarms, with the HomeControl+ app to set and unset from anywhere.' }, // PLACEHOLDER: logo
+    { name: 'Hikvision', role: 'CCTV specialists', service: 'cctv', logo: '', text: 'HD and 4K cameras and recorders, with the Hik-Connect app on your phone.' }, // PLACEHOLDER: logo
+    { name: 'Pyronix', role: 'intruder alarm specialists', service: 'intruder-alarms', logo: '', text: 'Wired and wireless alarms, with the HomeControl+ app to set and unset from anywhere.' }, // PLACEHOLDER: logo
   ],
 
   // Christmas effects in the homepage hero: falling snow and a Secure Homes NI sleigh. It only runs between these dates (month-day),

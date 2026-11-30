@@ -1,7 +1,6 @@
 ---
 /**
- * Why customers choose us, plus the equipment brands we specialise in.
- * Edit both lists in `reasons` and `brands` in src/config/site.ts.
+ * Why customers choose us. Edit the list in `reasons` in src/config/site.ts.
  */
 import { site } from '../../config/site';
 import Icon from '../ui/Icon.astro';
@@ -29,25 +28,5 @@ import Icon from '../ui/Icon.astro';
       ))}
     </ul>
 
-    <div class="lg:col-span-12">
-      <h3 class="sr-only">Brands we specialise in</h3>
-      <ul class="grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2">
-        {site.brands.map((b) => (
-          <li class="bg-white p-6 md:p-8">
-            {b.logo ? (
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <img src={b.logo} alt={`${b.name} logo`} class="h-9 w-auto" loading="lazy" decoding="async" />
-                <p class="text-lg font-semibold text-teal-ink">{b.role}</p>
-              </div>
-            ) : (
-              <p class="text-2xl font-bold tracking-display text-navy">
-                {b.name} <span class="font-semibold text-teal-ink">{b.role}</span>
-              </p>
-            )}
-            <p class="mt-1 text-muted">{b.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
   </div>
 </section>

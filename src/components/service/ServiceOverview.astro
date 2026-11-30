@@ -6,6 +6,7 @@
 import type { CollectionEntry } from 'astro:content';
 import CtaPanel from '../CtaPanel.astro';
 import Icon from '../ui/Icon.astro';
+import BrandPanel from './BrandPanel.astro';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -42,6 +43,8 @@ const { summary, overview } = entry.data;
         </li>
       ))}
     </ul>
+
+    <BrandPanel service={entry.id} />
 
     <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
       {overview.note && (
