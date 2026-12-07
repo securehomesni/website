@@ -26,6 +26,7 @@ const services = defineCollection({
     // Service page overview: key facts, what's included, and a short "good to know" note.
     // The note text can contain simple HTML links.
     overview: z.object({
+      title: z.string().default('What’s included in a new installation'),
       facts: z.array(z.object({ label: z.string(), value: z.string() })).min(2).max(4),
       // link: optional, e.g. { label: 'See it in action', href: '#demo-title' } to jump to the app demo
       included: z.array(z.object({
@@ -43,7 +44,8 @@ const services = defineCollection({
       items: z.array(z.object({
         title: z.string(),
         text: z.string(),
-        icon: z.enum(['door', 'car', 'path', 'moon', 'homes', 'home', 'check']).default('check'),
+        icon: z.enum(['door', 'car', 'path', 'moon', 'homes', 'home', 'check', 'camera', 'bell', 'bulb', 'takeover']).default('check'),
+        link: z.object({ label: z.string(), href: z.string() }).optional(),
       })).min(2).max(8),
     }).optional(),
     // Optional comparison table, e.g. a professionally fitted system against a DIY kit.

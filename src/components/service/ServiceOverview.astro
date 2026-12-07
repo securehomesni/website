@@ -16,7 +16,7 @@ const { summary, overview } = entry.data;
 <section aria-labelledby="overview-title" class="py-section">
   <div class="wrap">
     <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-      <h2 id="overview-title" class="text-3xl tracking-display lg:col-span-5">What’s included in a new installation</h2>
+      <h2 id="overview-title" class="text-3xl tracking-display lg:col-span-5">{overview.title ?? 'What’s included in a new installation'}</h2>
       <p class="max-w-2xl text-lg text-muted lg:col-span-7">{summary}</p>
     </div>
 

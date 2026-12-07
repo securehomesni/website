@@ -5,7 +5,7 @@
  */
 type IconName =
   | 'phone' | 'check' | 'mail' | 'clock' | 'pin' | 'external' | 'alert' | 'home' | 'cross'
-  | 'door' | 'car' | 'path' | 'moon' | 'homes' | 'install' | 'wrench' | 'upgrade' | 'calendar' | 'takeover' | 'arrow';
+  | 'door' | 'car' | 'path' | 'moon' | 'homes' | 'install' | 'wrench' | 'upgrade' | 'calendar' | 'takeover' | 'arrow' | 'camera' | 'bell' | 'bulb';
 interface Props {
   name: IconName;
   class?: string;
@@ -34,6 +34,9 @@ const paths: Record<IconName, string> = {
   calendar: 'M4.5 6h15v14h-15zM4.5 10h15M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4',
   takeover: 'M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1M17.5 3.5v3.5H14M6.5 20.5V17H10',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  camera: 'M4 7.5h11l3 2.5v4l-3 2.5H4zM9.5 12a1.75 1.75 0 1 0 0 .01M18 10.5l2.5-1.5v6L18 13.5',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4',
+  bulb: 'M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v.5h6v-.5c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3.5Z',
 };
 const filled = name === 'phone';
 ---

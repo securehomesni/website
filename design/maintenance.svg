@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1825"/><stop offset="0.75" stop-color="#1f3a5e"/><stop offset="1" stop-color="#2c4a6e"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a4552"/><stop offset="1" stop-color="#1a222a"/>
+    </linearGradient>
+    <radialGradient id="torch" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b8" stop-opacity="0.55"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bricks" width="200" height="100" patternUnits="userSpaceOnUse">
+      <rect width="200" height="100" fill="#5b4a4a"/>
+      <rect x="4" y="4" width="192" height="42" rx="3" fill="#8a6156"/>
+      <rect x="-96" y="54" width="192" height="42" rx="3" fill="#7d574e"/>
+      <rect x="104" y="54" width="192" height="42" rx="3" fill="#946a5d"/>
+    </pattern>
+  </defs>
+
+  <!-- dusk sky and trees on the right -->
+  <rect width="1600" height="1200" fill="url(#sky)"/>
+  <g fill="#f5f6f2"><circle cx="1360" cy="380" r="2.6"/><circle cx="1500" cy="470" r="2"/><circle cx="1440" cy="600" r="1.8"/></g>
+  <g fill="#1d3328"><ellipse cx="1460" cy="1060" rx="240" ry="230"/><ellipse cx="1580" cy="900" rx="120" ry="240"/></g>
+
+  <!-- brick wall, soffit and fascia -->
+  <rect x="0" y="230" width="1260" height="970" fill="url(#bricks)"/>
+  <rect x="1240" y="230" width="20" height="970" fill="#4a3b3b"/>
+  <path d="M0 0h1380v230H0Z" fill="#263238"/>
+  <path d="M0 200h1400l-30 60H0Z" fill="#3d4754"/>
+  <g stroke="#232c34" stroke-width="10"><path d="M160 0v200M420 0v200M680 0v200M940 0v200M1200 0v200"/></g>
+
+  <!-- alarm bell box, cover off for its service -->
+  <rect x="150" y="340" width="250" height="330" rx="26" fill="#e9ecef"/>
+  <rect x="150" y="440" width="250" height="56" fill="#16835d"/>
+  <rect x="182" y="372" width="186" height="40" rx="10" fill="#cfd5da"/>
+  <circle cx="275" cy="590" r="30" fill="#cfd5da"/>
+  <path d="M420 690q70 20 90 110" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- turret camera being adjusted -->
+  <ellipse cx="900" cy="560" rx="120" ry="124" fill="#1c242b"/>
+  <ellipse cx="908" cy="560" rx="106" ry="110" fill="#263238"/>
+  <circle cx="985" cy="538" r="134" fill="url(#dome)"/>
+  <circle cx="1012" cy="532" r="104" fill="#10171d"/>
+  <rect x="955" y="474" width="120" height="78" rx="12" fill="#1f2a33" stroke="#3d4754" stroke-width="5"/>
+  <circle cx="1015" cy="513" r="24" fill="#0a0f14" stroke="#4b5661" stroke-width="5"/>
+  <circle cx="1023" cy="505" r="7" fill="#6fd9aa"/>
+  <ellipse cx="1050" cy="640" rx="260" ry="190" fill="url(#torch)"/>
+
+  <!-- ladder -->
+  <g stroke="#9aa4ad" stroke-width="22" stroke-linecap="round">
+    <path d="M560 1220 690 640M800 1220 900 700"/>
+  </g>
+  <g stroke="#7f8a94" stroke-width="16" stroke-linecap="round">
+    <path d="M675 705 885 762M650 815 862 865M625 925 838 968M600 1035 815 1072M575 1145 790 1176"/>
+  </g>
+
+  <!-- engineer's arm with a screwdriver -->
+  <path d="M1600 1010 1250 760l-70 96 360 260Z" fill="#142638"/>
+  <path d="M1262 742l-86 120 34 26 86-120Z" fill="#16835d"/>
+  <ellipse cx="1172" cy="742" rx="66" ry="54" transform="rotate(-38 1172 742)" fill="#d9a882"/>
+  <rect x="1060" y="636" width="120" height="34" rx="12" transform="rotate(35 1120 653)" fill="#16835d"/>
+  <path d="M1068 610 1014 572" stroke="#c6ccd1" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- service checklist -->
+  <g transform="rotate(-6 330 980)">
+    <rect x="190" y="820" width="290" height="360" rx="22" fill="#3d4754"/>
+    <rect x="212" y="862" width="246" height="300" rx="10" fill="#f5f6f2"/>
+    <rect x="285" y="836" width="100" height="44" rx="12" fill="#9aa4ad"/>
+    <g fill="#16835d"><circle cx="252" cy="920" r="20"/><circle cx="252" cy="1000" r="20"/><circle cx="252" cy="1080" r="20"/></g>
+    <g fill="none" stroke="#f5f6f2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M242 920l7 8 13-15M242 1000l7 8 13-15M242 1080l7 8 13-15"/>
+    </g>
+    <g stroke="#9aa4ad" stroke-width="12" stroke-linecap="round"><path d="M292 920h130M292 1000h110M292 1080h140"/></g>
+  </g>
+
+  <!-- all-clear badge -->
+  <circle cx="1170" cy="380" r="58" fill="#16835d"/>
+  <path d="M1142 381l20 21 38-42" fill="none" stroke="#f5f6f2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

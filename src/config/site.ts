@@ -112,7 +112,7 @@ export const site = {
     name: 'Aaron Ashton',
     role: 'Director',
     quote:
-      'People here don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have a local number to ring. That’s what we build.',
+      'Most homeowners in Northern Ireland don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have a local number to ring. That’s what we build.',
   },
 
   // Homepage bundle builder. Customers choose what they need; the discount grows with

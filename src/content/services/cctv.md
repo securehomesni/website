@@ -6,8 +6,8 @@ metaTitle: Home CCTV Systems in Northern Ireland
 metaDescription: Home CCTV installation across Northern Ireland by local SSAIB-registered engineers. HD and 4K cameras, phone viewing, no monthly recording fees.
 order: 1
 featured: true
-heroImage: ../../assets/work/cctv-hero.jpg
-heroImageAlt: "A turret CCTV camera fitted to the stone wall of a rural home, with fields behind"
+heroImage: ../../assets/work/work-cctv-graphic.jpg
+heroImageAlt: "Illustration of a turret CCTV camera on a brick wall at night, recording"
 heroPoints:
   - HD and 4K cameras, viewable on your phone
   - Recordings saved at home, with no monthly fee

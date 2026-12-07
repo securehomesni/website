@@ -6,8 +6,8 @@ metaTitle: Intruder Alarm Installation in Northern Ireland
 metaDescription: Home intruder alarms fitted across Northern Ireland by local SSAIB-registered engineers. Wired or wireless, app control and pet-friendly sensors.
 order: 2
 featured: true
-heroImage: ../../assets/work/work-alarm.jpg
-heroImageAlt: "A woman entering a code on a home alarm keypad by the front door"
+heroImage: ../../assets/work/work-alarm-graphic.jpg
+heroImageAlt: "Illustration of a hand setting a home alarm on a keypad by the front door"
 heroPoints:
   - Wired and wireless alarms, set and unset from your phone
   - Pet-friendly sensors that don't go off when the cat walks past
