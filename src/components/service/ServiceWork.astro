@@ -2,13 +2,13 @@
 /**
  * Service page "Our services" section, straight after the hero: the kinds of work we do for this
  * service. New installations is the featured card and points down to "What's included".
- * On the CCTV, alarm and lighting pages the other cards link to the maintenance page, which covers
- * all of them; on the maintenance page they link to the call-back form with the right interest ticked.
+ * Maintenance (repairs, upgrades, servicing, takeovers) is part of every service, so it lives here
+ * rather than on a page of its own. Every card links to the call-back form with the right interest ticked.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../ui/Icon.astro';
 import Placeholder from '../ui/Placeholder.astro';
-import { site, servicesBase } from '../../config/site';
+import { site } from '../../config/site';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -21,7 +21,6 @@ const headings: Record<string, string> = {
   cctv: 'CCTV services',
   'intruder-alarms': 'Intruder alarm services',
   'security-lighting': 'Security lighting services',
-  maintenance: 'Maintenance services',
 };
 
 // Interest ticked on the call-back form (must match the labels in forms/QuoteForm.astro)
@@ -32,41 +31,19 @@ const installInterest: Record<string, string> = {
 };
 const formLink = (interest: string) => `/contact/?interest=${encodeURIComponent(interest).replace(/%20/g, '+')}#quote`;
 
-const isMaintenance = entry.id === 'maintenance';
-const maintenanceHref = `${servicesBase}/maintenance/`;
+type Card = { icon: 'wrench' | 'upgrade' | 'calendar' | 'takeover'; title: string; text: string; interest: string };
 
-type Card = { icon: 'wrench' | 'upgrade' | 'calendar' | 'takeover' | 'alert'; title: string; text: string; interest: string };
-
-// The featured card: new installations, or regular servicing on the maintenance page
-const featured = isMaintenance
-  ? {
-      icon: 'calendar' as const,
-      title: 'Servicing and maintenance',
-      text: 'Regular service visits for CCTV, alarms and security lighting. We test every part, replace batteries, check recordings and give you a written report.',
-      href: formLink('Servicing'),
-      callBackFor: 'servicing',
-    }
-  : {
-      icon: 'install' as const,
-      title: 'New installations',
-      text: `New ${noun} designed around your home and how you live, after a free survey. We fit, set up and test everything, then show you how it all works.`,
-      href: formLink(installInterest[entry.id] ?? 'A repair or upgrade'),
-      callBackFor: 'a new installation',
-    };
-
-const work: Card[] = isMaintenance
-  ? [
-      { icon: 'wrench', title: 'Repairs', text: 'Faults found and fixed, on systems we fitted and ones we didn’t.', interest: 'A repair or upgrade' },
-      { icon: 'upgrade', title: 'Upgrades', text: 'Extra cameras or sensors, newer equipment, or a move to app control.', interest: 'A repair or upgrade' },
-      { icon: 'alert', title: 'Emergency call-outs', text: 'If your alarm or cameras stop working, call us and we’ll get an engineer out as quickly as we can.', interest: 'A repair or upgrade' },
-      { icon: 'takeover', title: 'System takeovers', text: 'We take over systems fitted by other companies, including ones that have stopped trading.', interest: 'Taking over an existing system' },
-    ]
-  : [
-      { icon: 'wrench', title: 'Repairs', text: `Faults found and fixed, on ${noun} we fitted and ones we didn’t.`, interest: 'A repair or upgrade' },
-      { icon: 'upgrade', title: 'Upgrades', text: `Add to what you have, or replace older ${noun} with modern equipment.`, interest: 'A repair or upgrade' },
-      { icon: 'calendar', title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.`, interest: 'Servicing' },
-      { icon: 'takeover', title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
-    ];
+const featured = {
+  title: 'New installations',
+  text: `New ${noun} designed around your home and how you live, after a free survey. We fit, set up and test everything, then show you how it all works.`,
+  href: formLink(installInterest[entry.id] ?? 'CCTV'),
+};
+const work: Card[] = [
+  { icon: 'wrench', title: 'Repairs', text: `Faults found and fixed, on ${noun} we fitted and ones we didn’t.`, interest: 'A repair or upgrade' },
+  { icon: 'upgrade', title: 'Upgrades', text: `Add to what you have, or replace older ${noun} with modern equipment.`, interest: 'A repair or upgrade' },
+  { icon: 'calendar', title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.`, interest: 'Servicing' },
+  { icon: 'takeover', title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
+];
 
 // Bundle prompt: shown on the CCTV, alarm and lighting pages when the bundle builder is on
 const bundleWith: Record<string, string> = {
@@ -84,21 +61,21 @@ const heading = (headings[entry.id] ?? 'Our services') + (place ? ` in ${place}`
     <div class="max-w-2xl">
       <h2 id="work-title" class="text-3xl tracking-display">{heading}</h2>
       <p class="mt-5 text-lg">
-        {isMaintenance ? 'Keeping CCTV, alarms and security lighting working, whoever fitted them' : 'From a brand-new system to looking after one someone else fitted'}, for homes {place ? `in ${place} and nearby` : 'across Northern Ireland'}.
+        From a brand-new system to looking after one someone else fitted, for homes {place ? `in ${place} and nearby` : 'across Northern Ireland'}.
       </p>
     </div>
 
     <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       <li class="on-dark flex flex-col rounded-md bg-navy p-7 text-paper md:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-9">
         <span class="grid size-14 place-items-center rounded-md bg-emerald text-[1.75rem] text-white" aria-hidden="true">
-          <Icon name={featured.icon} />
+          <Icon name="install" />
         </span>
         <h3 class="mt-6 text-2xl text-white">{featured.title}</h3>
         <p class="mt-3 text-paper/90">{featured.text}</p>
         <div class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row lg:flex-col">
           <a href="#overview-title" class="btn btn-on-dark">See what’s included</a>
           <a href={featured.href} class="btn border-paper/70 text-white hover:bg-white hover:text-navy">
-            Request a call back<span class="sr-only"> about {featured.callBackFor}</span>
+            Request a call back<span class="sr-only"> about a new installation</span>
           </a>
         </div>
       </li>
@@ -109,15 +86,9 @@ const heading = (headings[entry.id] ?? 'Our services') + (place ? ` in ${place}`
           </span>
           <h3 class="mt-5 text-xl">{w.title}</h3>
           <p class="mt-2 text-muted">{w.text}</p>
-          {isMaintenance ? (
-            <a href={formLink(w.interest)} class="link mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 font-semibold">
+          <a href={formLink(w.interest)} class="link mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 font-semibold">
               Ask about {w.title.toLowerCase()}<Icon name="arrow" />
             </a>
-          ) : (
-            <a href={maintenanceHref} class="link mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 font-semibold">
-              More about {w.title.toLowerCase()}<Icon name="arrow" />
-            </a>
-          )}
         </li>
       ))}
     </ul>

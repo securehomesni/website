@@ -1,5 +1,10 @@
 # Cloudflare Pages redirects: https://developers.cloudflare.com/pages/configuration/redirects/
 # The services section moved from /services/ to /home-security/ in November 2026.
+# Maintenance is part of every service rather than a page of its own (removed December 2026).
+/home-security/maintenance    /home-security/    301
+/home-security/maintenance/   /home-security/    301
+/services/maintenance         /home-security/    301
+/services/maintenance/        /home-security/    301
 /services          /home-security/          301
 /services/         /home-security/          301
 /services/*        /home-security/:splat    301

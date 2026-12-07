@@ -27,7 +27,6 @@ faqs:
   - question: How often does an alarm need servicing?
     answer: >-
       We recommend once a year to keep it reliable and batteries fresh. Some insurers ask for this.
-      See <a href='/home-security/maintenance/'>repairs, servicing and system takeovers</a>.
   - question: Do you cover my area?
     answer: >-
       We fit and look after intruder alarms in homes across Northern Ireland, from our base in Belfast.
