@@ -423,3 +423,7 @@
 .alternate-sections > section:nth-of-type(even) {
   background-color: var(--color-white);
 }
+/* The bundle builder keeps its mint background so it stands out */
+.alternate-sections > #bundle {
+  background-color: var(--color-mint);
+}

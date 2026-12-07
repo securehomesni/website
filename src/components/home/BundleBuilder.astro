@@ -13,11 +13,23 @@ import { site, ctaHref } from '../../config/site';
 import { priceBundle } from '../../lib/bundle';
 import Placeholder from '../ui/Placeholder.astro';
 
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Show this option first, e.g. 'cameras' on the CCTV page */
+  lead?: 'cameras' | 'sensors' | 'lights';
+}
+const {
+  title = 'Build your home security bundle',
+  intro = 'Choose what your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed written quote after a free survey.',
+  lead,
+} = Astro.props;
+
 const { bundle } = site;
 const start = { cameras: bundle.cameras.start, sensors: bundle.sensors.start, lights: bundle.lights.start };
 const initial = priceBundle(start, bundle.discounts);
 
-const options = [
+const allOptions = [
   {
     key: 'cameras',
     interest: 'CCTV',
@@ -47,6 +59,8 @@ const options = [
   },
 ];
 
+const options = lead ? [...allOptions.filter((o) => o.key === lead), ...allOptions.filter((o) => o.key !== lead)] : allOptions;
+
 const homeTypes = [
   'Terrace or townhouse',
   'Semi-detached house',
@@ -60,10 +74,8 @@ const homeTypes = [
   <section id="bundle" aria-labelledby="bundle-title" class="bg-mint py-section">
     <div class="wrap">
       <div class="max-w-2xl">
-        <h2 id="bundle-title" class="text-3xl tracking-display">Build your home security bundle</h2>
-        <p class="mt-5 text-lg">
-          Choose what your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed written quote after a free survey.
-        </p>
+        <h2 id="bundle-title" class="text-3xl tracking-display">{title}</h2>
+        <p class="mt-5 text-lg">{intro}</p>
       </div>
 
       <form

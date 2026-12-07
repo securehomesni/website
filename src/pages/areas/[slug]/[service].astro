@@ -1,0 +1,111 @@
+---
+/**
+ * A service in a location, e.g. /areas/bangor/cctv/ ("CCTV installation in Bangor").
+ * Built for each location in src/content/locations/ and each service in `locationServices`
+ * (src/config/site.ts): CCTV and intruder alarms. Security lighting has no location pages.
+ *
+ * Same sections as the main service page, plus local copy from `services.<id>.intro` in the
+ * location's Markdown file. Until that's written a placeholder sentence is shown: write
+ * genuinely local copy for every page, as near-identical pages can harm rankings.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ServiceWork from '../../../components/service/ServiceWork.astro';
+import ServiceOverview from '../../../components/service/ServiceOverview.astro';
+import ServiceCoverage from '../../../components/service/ServiceCoverage.astro';
+import ServiceCompare from '../../../components/service/ServiceCompare.astro';
+import LocalIntro from '../../../components/location/LocalIntro.astro';
+import LocationServices from '../../../components/location/LocationServices.astro';
+import SystemDemo from '../../../components/home/SystemDemo.astro';
+import BundleBuilder from '../../../components/home/BundleBuilder.astro';
+import Process from '../../../components/home/Process.astro';
+import Faq from '../../../components/home/Faq.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { breadcrumbSchema, serviceSchema } from '../../../lib/schema';
+import { site, locationServices, locationServiceTitles } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  const services = (await getCollection('services')).filter((s) => locationServices.includes(s.id));
+  return locations.flatMap((location) =>
+    services.map((service) => ({
+      params: { slug: location.id, service: service.id },
+      props: { location, service },
+    })),
+  );
+}
+
+const { location, service } = Astro.props;
+const town = location.data.name;
+const label = locationServiceTitles[service.id] ?? service.data.title;
+const pageTitle = `${label} in ${town}`;
+const local = location.data.services[service.id];
+const localText =
+  local?.intro ??
+  `We fit and look after ${service.data.noun} for homes in ${town}${location.data.nearby.length ? ` and nearby areas like ${location.data.nearby.slice(0, 2).join(' and ')}` : ''}, from our base in Belfast.`;
+
+const brand = site.brands.find((b) => b.service === service.id);
+const bundleLeads: Record<string, 'cameras' | 'sensors' | 'lights'> = { cctv: 'cameras', 'intruder-alarms': 'sensors' };
+
+const path = `/areas/${location.id}/${service.id}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Areas we cover', path: '/areas/' },
+  { name: town, path: `/areas/${location.id}/` },
+  { name: service.data.title, path },
+];
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
+---
+<BaseLayout
+  title={`${titleCase(label)} in ${town}`}
+  description={`${label} for homes in ${town}, by local SSAIB-registered engineers. Free home survey, fixed written quote and a 12-month guarantee.`}
+  schema={[
+    breadcrumbSchema(crumbs, siteUrl),
+    serviceSchema({ name: pageTitle, description: service.data.summary, path, areas: [town] }, siteUrl),
+  ]}
+>
+  <PageHero
+    title={pageTitle}
+    points={[
+      service.data.heroPoints[0],
+      service.data.heroPoints[1],
+      `Free survey and fixed quote from local engineers covering ${town}`,
+    ]}
+    image={service.data.heroImage}
+    imageAlt={service.data.heroImageAlt}
+    breadcrumbs={crumbs}
+    brand={brand}
+  />
+  <div class="alternate-sections">
+    <ServiceWork entry={service} place={town} />
+    <LocalIntro
+      location={location}
+      service={service.id}
+      title={`${service.data.shortTitle} for homes in ${town}`}
+      text={localText}
+      placeholder={!local}
+    />
+    <ServiceOverview entry={service} />
+    <ServiceCoverage entry={service} />
+    <SystemDemo title="See it working with the rest of your system" />
+    {bundleLeads[service.id] && (
+      <BundleBuilder
+        lead={bundleLeads[service.id]}
+        intro={`Start with ${service.data.noun} and add what else your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed written quote after a free survey.`}
+      />
+    )}
+    <ServiceCompare entry={service} />
+    <Process />
+    {service.data.faqs.length > 0 && (
+      <Faq
+        title={`${service.data.title}: common questions`}
+        items={service.data.faqs}
+        intro="Can’t see your question? Call us or request a call back and we’ll be happy to help."
+      />
+    )}
+    <LocationServices location={location} exclude={service.id} title={`Other services in ${town}`} />
+  </div>
+  <FinalCta />
+</BaseLayout>

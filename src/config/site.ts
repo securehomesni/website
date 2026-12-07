@@ -112,7 +112,7 @@ export const site = {
     name: 'Aaron Ashton',
     role: 'Director',
     quote:
-      'Most people here don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have a local number to ring if anything goes wrong. That’s what we build, from terraces in Belfast to bungalows in North Down: equipment that copes with Northern Ireland weather, fitted properly and looked after for years.',
+      'People here don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have a local number to ring. That’s what we build.',
   },
 
   // Homepage bundle builder. Customers choose what they need; the discount grows with
@@ -148,6 +148,15 @@ export const site = {
 // Where the services section lives: /home-security/ and /home-security/cctv/ etc.
 // Old /services/ addresses redirect here (see public/_redirects).
 export const servicesBase = '/home-security';
+
+// Services that get their own page for each location, e.g. /areas/bangor/cctv/.
+// Security lighting and repairs deliberately don't: they link to the main service page instead.
+export const locationServices = ['cctv', 'intruder-alarms'];
+// Page titles for those pages: "CCTV Installation in Bangor"
+export const locationServiceTitles: Record<string, string> = {
+  cctv: 'CCTV installation',
+  'intruder-alarms': 'Intruder alarm installation',
+};
 
 export const nav = [
   { label: 'Services', href: `${servicesBase}/` },

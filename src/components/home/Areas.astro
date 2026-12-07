@@ -4,17 +4,20 @@
  * when there's a matching file in src/content/locations/.
  */
 import { getCollection } from 'astro:content';
-import { site, ctaLabel, ctaHref } from '../../config/site';
+import { site, ctaLabel, ctaHref, locationServices } from '../../config/site';
 import Icon from '../ui/Icon.astro';
 import Placeholder from '../ui/Placeholder.astro';
 import AreasMap from '../AreasMap.astro';
 
 interface Props {
   title?: string;
+  /** On a service page: link each town to that service's page for the town, if it has one */
+  service?: string;
   /** Replaces the default intro line */
   intro?: string;
 }
-const { title = 'Areas we cover', intro } = Astro.props;
+const { title = 'Areas we cover', intro, service } = Astro.props;
+const linkService = service && locationServices.includes(service) ? service : undefined;
 
 const locations = await getCollection('locations');
 const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase() === town.toLowerCase());
@@ -33,7 +36,7 @@ const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase(
             <li class="flex min-h-11 break-inside-avoid items-center gap-2 border-b border-line">
               <Icon name="pin" class="text-emerald" />
               {page ? (
-                <a href={`/areas/${page.id}/`} class="link font-semibold">{town}</a>
+                <a href={linkService ? `/areas/${page.id}/${linkService}/` : `/areas/${page.id}/`} class="link font-semibold">{town}</a>
               ) : (
                 <span>{town}</span>
               )}

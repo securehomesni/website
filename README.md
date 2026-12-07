@@ -122,6 +122,12 @@ Put the official logo files (from the manufacturers, e.g. their installer portal
 ### Service pages
 Built from `src/content/services/*.md` and targeted at Northern Ireland as a whole (the location pages target individual towns). Order: breadcrumb bar, hero (rating, SSAIB logo and specialist brand at the bottom), services (new installations, repairs, upgrades, servicing, takeovers, each linking to the call-back form with the right interest ticked), what's included in a new installation, `coverage` if set, system demo, `comparison` if set (the CCTV page has both), our process, FAQs, locations, related services and the final call to action. The sections between the hero and the final call to action alternate paper and white backgrounds (`.alternate-sections` in `global.css`). Keep the `comparison` rows accurate and fair, and have them reviewed before launch.
 
+### Location pages
+- `/areas/<town>/` targets "security company in <town>": services in the town, local copy (the Markdown body of `src/content/locations/<town>.md`), why choose us, our process and the areas map.
+- `/areas/<town>/cctv/` and `/areas/<town>/intruder-alarms/` ("CCTV installation in <town>") are built for every location, from the services listed in `locationServices` in `src/config/site.ts`. Security lighting and repairs have no location pages and link to the main service page instead.
+- Write local copy for each of these under `services` in the location's file, e.g. `services: { cctv: { intro: "…" } }`. Until you do, a template sentence is shown (flagged as a placeholder). Near-identical pages can harm rankings, so make each one genuinely local.
+- On the CCTV and alarm service pages, the town list links to that service's page for each town.
+
 ### Areas map
 The map in "Areas we cover" is drawn from `src/data/geo.ts`: the whole of Northern Ireland inside a dashed circle, with a marker for every town in `site.areas` and labels for the five set in `components/AreasMap.astro`. To put a new town on it, add it to `site.areas` and its longitude and latitude to `towns`.
 

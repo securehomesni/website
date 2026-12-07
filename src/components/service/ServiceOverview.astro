@@ -38,6 +38,11 @@ const { summary, overview } = entry.data;
           <div>
             <h3 class="text-lg">{item.title}</h3>
             <p class="mt-1 text-muted">{item.text}</p>
+            {item.link && (
+              <a href={item.link.href} class="link mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold">
+                {item.link.label}<Icon name="arrow" />
+              </a>
+            )}
           </div>
         </li>
       ))}

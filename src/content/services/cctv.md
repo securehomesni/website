@@ -24,7 +24,7 @@ coverage:
     - { icon: homes, title: Neighbouring homes and shared areas, text: "For terraces, semis and apartments: cameras set up for your door, your parking space and your side of a shared entry." }
 comparison:
   title: Professional installation vs DIY camera kits
-  intro: DIY camera kits like Ring, Eufy and Blink are easy to buy online. Here’s how a professionally fitted system compares.
+  intro: DIY camera kits are easy to buy online. Here’s how a professionally fitted system compares.
   them: Typical DIY camera kit
   rows:
     - { label: Planning, us: "Free home survey, with an engineer planning where each camera goes", them: "You choose the cameras and where they go" }
@@ -35,7 +35,7 @@ comparison:
     - { label: Monthly fees, us: "No subscription to save or replay recordings", them: "Many brands charge a subscription to save and replay recordings" }
     - { label: Up-front cost, us: "A fixed written quote, with fitting included", them: "Usually cheaper to buy" }
     - { label: When something goes wrong, us: "A local engineer and a 12-month guarantee", them: "The manufacturer’s online or phone support" }
-  footnote: "DIY kits vary, so check the details of any kit you’re considering. Ring, Eufy and Blink are trade marks of their respective owners. We’re not connected with any of them."
+  footnote: "DIY kits vary, so check the details of any kit you’re considering."
 faqs:
   - question: How many cameras do I need?
     answer: >-
@@ -74,7 +74,7 @@ overview:
   included:
     - { title: Cameras chosen for each spot, text: "Wide-angle, zoom or low-light cameras, all with night vision." }
     - { title: A recorder in your home, text: "Footage is saved on site, so there’s no monthly fee for recordings." }
-    - { title: Viewing on your phone, text: "Watch live, play back and save clips from anywhere." }
+    - { title: Viewing on your phone, text: "Watch live, play back and save clips from anywhere.", link: { label: See it in action, href: "#demo-title" } }
     - { title: Quality equipment, text: "We’re Hikvision specialists, and we fit cameras that are built to last outdoors." }
     - { title: Tidy cabling, text: "Cables hidden or neatly clipped wherever the building allows." }
     - { title: Set up with you, text: "We check every picture at night and show you the app before we leave." }

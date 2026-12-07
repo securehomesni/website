@@ -2,7 +2,7 @@
 /**
  * Individual service pages: /home-security/cctv/ etc.
  * Layout: breadcrumbs, hero, our services, what's included in a new installation, coverage (if set),
- * system demo, comparison (if set), our process, FAQs, locations, related services, final call to action.
+ * system demo, bundle builder, comparison (if set), our process, FAQs, locations, related services, final call to action.
  * Optimised for Northern Ireland as a whole; the location pages target individual towns.
  * The sections between the hero and the final call to action alternate paper and white backgrounds.
  * Content comes from the frontmatter of src/content/services/*.md.
@@ -16,6 +16,7 @@ import ServiceCoverage from '../../components/service/ServiceCoverage.astro';
 import ServiceCompare from '../../components/service/ServiceCompare.astro';
 import RelatedServices from '../../components/service/RelatedServices.astro';
 import Process from '../../components/home/Process.astro';
+import BundleBuilder from '../../components/home/BundleBuilder.astro';
 import SystemDemo from '../../components/home/SystemDemo.astro';
 import Areas from '../../components/home/Areas.astro';
 import Faq from '../../components/home/Faq.astro';
@@ -30,6 +31,9 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const brand = site.brands.find((b) => b.service === entry.id);
+// The bundle builder shows on the CCTV, alarm and lighting pages, with this service first
+const bundleLeads: Record<string, 'cameras' | 'sensors' | 'lights'> = { cctv: 'cameras', 'intruder-alarms': 'sensors', 'security-lighting': 'lights' };
+const bundleLead = bundleLeads[entry.id];
 
 const path = `${servicesBase}/${entry.id}/`;
 const crumbs = [
@@ -61,6 +65,12 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
     <ServiceOverview entry={entry} />
     <ServiceCoverage entry={entry} />
     <SystemDemo title="See it working with the rest of your system" />
+    {bundleLead && (
+      <BundleBuilder
+        lead={bundleLead}
+        intro={`Start with ${entry.data.noun} and add what else your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed written quote after a free survey.`}
+      />
+    )}
     <ServiceCompare entry={entry} />
     <Process />
     {entry.data.faqs.length > 0 && (
@@ -71,6 +81,7 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
       />
     )}
     <Areas
+      service={entry.id}
       title={`${entry.data.shortTitle} across Northern Ireland`}
       intro={`From our base in Belfast, we fit and look after ${entry.data.noun} in homes across Northern Ireland. These are the areas we visit most.`}
     />

@@ -1,0 +1,57 @@
+---
+/**
+ * The local part of a location page: copy about the town, and links to nearby towns.
+ * On a service page for the town, nearby towns link to the same service there.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import Placeholder from '../ui/Placeholder.astro';
+
+interface Props {
+  location: CollectionEntry<'locations'>;
+  title: string;
+  /** Local copy (plain text). Omit to show the slot content instead. */
+  text?: string;
+  /** Flag `text` as placeholder copy in development */
+  placeholder?: boolean;
+  /** Service id, so nearby towns link to /areas/<town>/<service>/ */
+  service?: string;
+}
+const { location, title, text, placeholder = false, service } = Astro.props;
+const locations = await getCollection('locations');
+const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase() === town.toLowerCase());
+---
+<section aria-labelledby="local-title" class="py-section">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2 id="local-title" class="text-3xl tracking-display">{title}</h2>
+      {text ? (
+        <p class="mt-5 text-lg">{placeholder ? <Placeholder note="Write local copy for this page">{text}</Placeholder> : text}</p>
+      ) : (
+        <div class="prose-content mt-5"><slot /></div>
+      )}
+    </div>
+    {location.data.nearby.length > 0 && (
+      <div class="lg:col-span-5">
+        <div class="rounded-md border border-line bg-white p-6 md:p-8">
+          <h3 class="text-lg">Also covering nearby</h3>
+          <ul class="mt-4 grid grid-cols-1 gap-x-6 min-[400px]:grid-cols-2">
+            {location.data.nearby.map((town) => {
+              const page = pageFor(town);
+              return (
+                <li class="flex min-h-11 items-center gap-2 border-b border-line">
+                  <Icon name="pin" class="text-emerald" />
+                  {page ? (
+                    <a class="link font-semibold" href={service ? `/areas/${page.id}/${service}/` : `/areas/${page.id}/`}>{town}</a>
+                  ) : (
+                    <span>{town}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

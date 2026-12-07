@@ -27,7 +27,12 @@ const services = defineCollection({
     // The note text can contain simple HTML links.
     overview: z.object({
       facts: z.array(z.object({ label: z.string(), value: z.string() })).min(2).max(4),
-      included: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(9),
+      // link: optional, e.g. { label: 'See it in action', href: '#demo-title' } to jump to the app demo
+      included: z.array(z.object({
+        title: z.string(),
+        text: z.string(),
+        link: z.object({ label: z.string(), href: z.string() }).optional(),
+      })).min(3).max(9),
       note: z.object({ title: z.string(), text: z.string() }).optional(),
     }),
     // Optional "what we can cover" section, e.g. front doors, driveways, after dark.
@@ -65,6 +70,9 @@ const locations = defineCollection({
     metaDescription: z.string().max(160),
     intro: z.string(),
     nearby: z.array(z.string()).default([]),
+    // Local copy for each service page in this location (/areas/<town>/cctv/ etc.), keyed by service.
+    // Write something genuinely local for each: near-identical pages can harm rankings.
+    services: z.record(z.string(), z.object({ intro: z.string() })).default({}),
     placeholder: z.boolean().default(false),
   }),
 });

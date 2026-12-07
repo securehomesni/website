@@ -1,8 +1,8 @@
 ---
 name: Lisburn
 county: County Antrim
-metaTitle: CCTV and Alarm Installers in Lisburn
-metaDescription: SSAIB-registered CCTV and intruder alarm installers covering Lisburn and nearby villages. Book a free home security survey.
+metaTitle: Security Company in Lisburn
+metaDescription: Local, SSAIB-registered security company for homes in Lisburn. CCTV, intruder alarms and security lighting, with free surveys and fixed quotes.
 intro: We fit CCTV and intruder alarms for homeowners in Lisburn and the surrounding villages.
 nearby: [Belfast, Carryduff, Hillsborough, Moira]
 placeholder: true

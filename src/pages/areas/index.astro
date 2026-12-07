@@ -33,7 +33,7 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
           return (
             <li class="flex min-h-12 break-inside-avoid items-center gap-2.5 border-b border-line text-lg">
               <Icon name="pin" class="text-emerald" />
-              {page ? <a class="link font-semibold" href={`/areas/${page.id}/`}>CCTV and alarms in {town}</a> : <span>{town}</span>}
+              {page ? <a class="link font-semibold" href={`/areas/${page.id}/`}>Home security in {town}</a> : <span>{town}</span>}
             </li>
           );
         })}

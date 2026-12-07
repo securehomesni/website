@@ -1,0 +1,60 @@
+---
+/**
+ * Services in a location. CCTV and intruder alarms link to their own page for the town
+ * (/areas/<town>/<service>/); the others link to the main service page.
+ */
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { servicesBase, locationServices } from '../../config/site';
+
+interface Props {
+  location: CollectionEntry<'locations'>;
+  title: string;
+  intro?: string;
+  /** Leave out this service (on that service's page for the town) */
+  exclude?: string;
+}
+const { location, title, intro, exclude } = Astro.props;
+const town = location.data.name;
+const services = (await getCollection('services'))
+  .filter((s) => s.id !== exclude)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => {
+    const local = locationServices.includes(s.id);
+    return {
+      id: s.id,
+      image: s.data.heroImage,
+      title: local ? `${s.data.title} in ${town}` : s.data.title,
+      href: local ? `/areas/${location.id}/${s.id}/` : `${servicesBase}/${s.id}/`,
+      summary: s.data.summary,
+    };
+  });
+---
+<section aria-labelledby="location-services-title" class="py-section">
+  <div class="wrap">
+    <div class="max-w-2xl">
+      <h2 id="location-services-title" class="text-3xl tracking-display">{title}</h2>
+      {intro && <p class="mt-5 text-lg">{intro}</p>}
+    </div>
+    <ul class:list={['mt-10 grid gap-6 md:grid-cols-2', services.length > 3 ? 'xl:grid-cols-4' : 'lg:grid-cols-3']}>
+      {services.map((s) => (
+        <li class="group relative flex flex-col overflow-hidden rounded-md border border-line bg-white">
+          <Image
+            src={s.image}
+            alt=""
+            widths={[400, 640]}
+            sizes="(min-width: 80rem) 18rem, (min-width: 48rem) 50vw, 100vw"
+            class="aspect-[16/9] w-full object-cover"
+            loading="lazy"
+          />
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-xl">
+              <a class="after:absolute after:inset-0 group-hover:text-emerald-ink group-hover:underline" href={s.href}>{s.title}</a>
+            </h3>
+            <p class="mt-2 text-sm text-muted">{s.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

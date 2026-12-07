@@ -6,11 +6,15 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../ui/Icon.astro';
+import Placeholder from '../ui/Placeholder.astro';
+import { site } from '../../config/site';
 
 interface Props {
   entry: CollectionEntry<'services'>;
+  /** Town name on location service pages, e.g. "Bangor" */
+  place?: string;
 }
-const { entry } = Astro.props;
+const { entry, place } = Astro.props;
 const { noun } = entry.data;
 const headings: Record<string, string> = {
   cctv: 'CCTV services',
@@ -37,12 +41,23 @@ const work = [
   { icon: 'calendar', title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.`, interest: 'Servicing' },
   { icon: 'takeover', title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
 ] as const;
+
+// Bundle prompt: shown on the CCTV, alarm and lighting pages when the bundle builder is on
+const bundleWith: Record<string, string> = {
+  cctv: 'an alarm or security lighting',
+  'intruder-alarms': 'CCTV or security lighting',
+  'security-lighting': 'CCTV or an alarm',
+};
+const { discounts } = site.bundle;
+const maxDiscount = discounts.threeServices + discounts.largeSystemBonus;
+const showBundle = site.bundle.show && entry.id in bundleWith;
+const heading = (headings[entry.id] ?? 'Our services') + (place ? ` in ${place}` : '');
 ---
 <section aria-labelledby="work-title" class="py-section">
   <div class="wrap">
     <div class="max-w-2xl">
-      <h2 id="work-title" class="text-3xl tracking-display">{headings[entry.id] ?? 'Our services'}</h2>
-      <p class="mt-5 text-lg">From a brand-new system to looking after one someone else fitted, for homes across Northern Ireland.</p>
+      <h2 id="work-title" class="text-3xl tracking-display">{heading}</h2>
+      <p class="mt-5 text-lg">From a brand-new system to looking after one someone else fitted, for homes {place ? `in ${place} and nearby` : 'across Northern Ireland'}.</p>
     </div>
 
     <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -72,5 +87,23 @@ const work = [
         </li>
       ))}
     </ul>
+
+    {showBundle && (
+      <div class="mt-5 flex flex-col gap-6 rounded-md bg-mint p-7 md:flex-row md:items-center md:justify-between lg:px-9">
+        <div class="flex gap-5">
+          <span class="grid size-12 shrink-0 place-items-center rounded-md bg-white text-[1.5rem] text-emerald-ink" aria-hidden="true">
+            <Icon name="homes" />
+          </span>
+          <div>
+            <h3 class="text-xl">Need more than a stand-alone system?</h3>
+            <p class="mt-1">
+              Combine {entry.data.noun} with {bundleWith[entry.id]} and save
+              <Placeholder note="Bundle discounts">up to {maxDiscount}%</Placeholder> with a home security bundle.
+            </p>
+          </div>
+        </div>
+        <a href="#bundle" class="btn btn-primary shrink-0">Build your bundle</a>
+      </div>
+    )}
   </div>
 </section>

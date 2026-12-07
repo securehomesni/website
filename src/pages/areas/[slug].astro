@@ -1,10 +1,20 @@
 ---
+/**
+ * Location pages, e.g. /areas/bangor/, targeting "security company in <town>".
+ * They link on to the service pages for the town (/areas/bangor/cctv/ etc.).
+ * Content: src/content/locations/*.md (the Markdown body is the local copy).
+ */
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import CtaPanel from '../../components/CtaPanel.astro';
+import PageHero from '../../components/PageHero.astro';
+import LocationServices from '../../components/location/LocationServices.astro';
+import LocalIntro from '../../components/location/LocalIntro.astro';
+import WhyChoose from '../../components/home/WhyChoose.astro';
+import Process from '../../components/home/Process.astro';
+import Areas from '../../components/home/Areas.astro';
+import FinalCta from '../../components/home/FinalCta.astro';
 import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
-import { servicesBase } from '../../config/site';
+import heroImage from '../../assets/work/home-security-hero.jpg';
 
 export async function getStaticPaths() {
   const locations = await getCollection('locations');
@@ -13,15 +23,13 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const locations = await getCollection('locations');
-const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase() === town.toLowerCase());
+const town = entry.data.name;
 
 const path = `/areas/${entry.id}/`;
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Areas we cover', path: '/areas/' },
-  { name: entry.data.name, path },
+  { name: town, path },
 ];
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 ---
@@ -31,41 +39,34 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
   schema={[
     breadcrumbSchema(crumbs, siteUrl),
     serviceSchema(
-      { name: `Home security installation in ${entry.data.name}`, description: entry.data.intro, path, areas: [entry.data.name] },
+      { name: `Home security in ${town}`, description: entry.data.intro, path, areas: [town] },
       siteUrl,
     ),
   ]}
 >
-  <PageHeader title={`CCTV and alarm installers in ${entry.data.name}`} intro={entry.data.intro} breadcrumbs={crumbs} />
-  <div class="wrap grid gap-12 py-section lg:grid-cols-12">
-    <div class="lg:col-span-8">
-      <article class="prose-content">
-        <Content />
-      </article>
-
-      <h2 class="mt-14 text-xl">What we install in {entry.data.name}</h2>
-      <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-        {services.map((s) => (
-          <li><a class="link inline-flex min-h-10 items-center font-semibold" href={`${servicesBase}/${s.id}/`}>{s.data.title}</a></li>
-        ))}
-      </ul>
-
-      {entry.data.nearby.length > 0 && (
-        <>
-          <h2 class="mt-12 text-xl">Nearby areas</h2>
-          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            {entry.data.nearby.map((town) => {
-              const page = pageFor(town);
-              return <li>{page ? <a class="link inline-flex min-h-10 items-center" href={`/areas/${page.id}/`}>{town}</a> : <span class="inline-flex min-h-10 items-center">{town}</span>}</li>;
-            })}
-          </ul>
-        </>
-      )}
-    </div>
-    <div class="lg:col-span-4">
-      <div class="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
-        <CtaPanel title={`Get a free quote in ${entry.data.name}`} />
-      </div>
-    </div>
+  <PageHero
+    title={`Security company in ${town}`}
+    points={[
+      `CCTV, intruder alarms and security lighting for homes in ${town}`,
+      'Free home survey and a fixed written quote, with no obligation',
+      'Local SSAIB-registered engineers, based in Belfast',
+    ]}
+    image={heroImage}
+    imageAlt="Rooftops and chimneys of terraced houses in Northern Ireland"
+    breadcrumbs={crumbs}
+  />
+  <div class="alternate-sections">
+    <LocationServices
+      location={entry}
+      title={`Home security services in ${town}`}
+      intro={entry.data.intro}
+    />
+    <LocalIntro location={entry} title={`A local security company for ${town}`}>
+      <Content />
+    </LocalIntro>
+    <WhyChoose />
+    <Process />
+    <Areas />
   </div>
+  <FinalCta />
 </BaseLayout>
