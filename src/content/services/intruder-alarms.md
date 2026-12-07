@@ -1,17 +1,17 @@
 ---
 title: Intruder alarms
 shortTitle: Intruder alarms
-summary: Pyronix wired and wireless alarms designed around how you use your home, so they protect you without false alarms when the cat walks past.
-metaTitle: Intruder Alarm Installation for Homes in Belfast and Northern Ireland
-metaDescription: Pyronix wired and wireless home alarms fitted by SSAIB-registered specialists. App control, pet-friendly sensors and servicing. Request a call back.
+summary: Wired and wireless alarms for homes across Northern Ireland, designed around how you use your home, so they protect you without false alarms when the cat walks past.
+metaTitle: Intruder Alarm Installation in Northern Ireland
+metaDescription: Home intruder alarms fitted across Northern Ireland by local SSAIB-registered engineers. Wired or wireless, app control and pet-friendly sensors.
 order: 2
 featured: true
 heroImage: ../../assets/work/work-alarm.jpg
 heroImageAlt: "A woman entering a code on a home alarm keypad by the front door"
 heroPoints:
-  - Pyronix wired and wireless alarms, set and unset from your phone
+  - Wired and wireless alarms, set and unset from your phone
   - Pet-friendly sensors that don't go off when the cat walks past
-  - Fitted by SSAIB-registered engineers, with a 12-month guarantee
+  - Fitted by local SSAIB-registered engineers across Northern Ireland
 noun: alarms
 faqs:
   - question: "Wired or wireless: which is better?"
@@ -23,20 +23,24 @@ faqs:
       Not if the system is designed for them. We fit pet-tolerant sensors and position them around where your pets go.
   - question: Can I set the alarm from my phone?
     answer: >-
-      Yes. With the Pyronix HomeControl+ app you can set and unset your alarm and get alerts from anywhere.
+      Yes. With the alarm app on your phone you can set and unset your alarm and get alerts from anywhere.
   - question: How often does an alarm need servicing?
     answer: >-
       We recommend once a year to keep it reliable and batteries fresh. Some insurers ask for this.
       See <a href='/home-security/maintenance/'>repairs, servicing and system takeovers</a>.
+  - question: Do you cover my area?
+    answer: >-
+      We fit and look after intruder alarms in homes across Northern Ireland, from our base in Belfast.
+      See <a href='/areas/'>the areas we cover</a>, or call us and we'll let you know.
   - question: Can you take over my existing alarm?
     answer: >-
       Usually, yes. We'll check your system, tell you honestly what works and what needs replacing,
       and keep your existing equipment where we can.
 overview:
   facts:
-    - { label: Alarm system, value: Pyronix }
-    - { label: Phone app, value: HomeControl+ }
-    - { label: Type, value: Wired or wireless }
+    - { label: Alarm type, value: Wired or wireless }
+    - { label: Phone app, value: Set and unset anywhere }
+    - { label: Typical fitting, value: "[One day]" }
     - { label: Guarantee, value: 12 months }
   included:
     - { title: Door and window sensors, text: "On the entry points that matter, planned on your survey." }
@@ -45,6 +49,7 @@ overview:
     - { title: App control and alerts, text: "Set, unset and get alerts on your phone from anywhere." }
     - { title: Installed to recognised standards, text: "Fitted by SSAIB-registered engineers to [PD 6662 and BS EN 50131]." }
     - { title: Easy to use keypad, text: "Simple for everyone in the house, with a code for each person." }
+    - { title: Trusted equipment, text: "We’re Pyronix specialists, so you get reliable, well-supported equipment." }
   note:
     title: Monitoring options
     text: "Keep it simple with a bells-only alarm, get alerts on your phone, or [add professional monitoring]. We’ll explain what each option costs and does before you decide."

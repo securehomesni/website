@@ -1,39 +1,76 @@
 ---
 /**
- * Service page "Our services" section: the kinds of work we do for this service,
- * Related services are a separate section (RelatedServices.astro).
+ * Service page "Our services" section, straight after the hero: the kinds of work we do for this
+ * service. New installations is the featured card and points down to "What's included".
+ * Every card links to the call-back form with the right interest ticked.
  */
 import type { CollectionEntry } from 'astro:content';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   entry: CollectionEntry<'services'>;
 }
 const { entry } = Astro.props;
-const noun = entry.data.noun;
+const { noun } = entry.data;
+const headings: Record<string, string> = {
+  cctv: 'CCTV services',
+  'intruder-alarms': 'Intruder alarm services',
+  'security-lighting': 'Security lighting services',
+};
 
+// Interest ticked on the call-back form (must match the labels in forms/QuoteForm.astro)
+const installInterest: Record<string, string> = {
+  cctv: 'CCTV',
+  'intruder-alarms': 'Intruder alarm',
+  'security-lighting': 'Security lighting',
+};
+const formLink = (interest: string) => `/contact/?interest=${encodeURIComponent(interest).replace(/%20/g, '+')}#quote`;
+
+const featured = {
+  title: 'New installations',
+  text: `New ${noun} designed around your home and how you live, after a free survey. We fit, set up and test everything, then show you how it all works.`,
+  href: formLink(installInterest[entry.id] ?? 'A repair or upgrade'),
+};
 const work = [
-  { title: 'New installations', text: `New ${noun}, designed around your home after a free survey.` },
-  { title: 'Repairs', text: `Faults found and fixed, on ${noun} we fitted and ones we didn’t.` },
-  { title: 'Upgrades', text: `Add to what you have, or replace older ${noun} with modern equipment.` },
-  { title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.` },
-  { title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.` },
-];
+  { icon: 'wrench', title: 'Repairs', text: `Faults found and fixed, on ${noun} we fitted and ones we didn’t.`, interest: 'A repair or upgrade' },
+  { icon: 'upgrade', title: 'Upgrades', text: `Add to what you have, or replace older ${noun} with modern equipment.`, interest: 'A repair or upgrade' },
+  { icon: 'calendar', title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.`, interest: 'Servicing' },
+  { icon: 'takeover', title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
+] as const;
 ---
-<section aria-labelledby="work-title" class="border-t border-line py-section">
+<section aria-labelledby="work-title" class="py-section">
   <div class="wrap">
     <div class="max-w-2xl">
-      <h2 id="work-title" class="text-3xl tracking-display">Our services</h2>
-      <p class="mt-5 text-lg">From a brand-new system to looking after one someone else fitted.</p>
+      <h2 id="work-title" class="text-3xl tracking-display">{headings[entry.id] ?? 'Our services'}</h2>
+      <p class="mt-5 text-lg">From a brand-new system to looking after one someone else fitted, for homes across Northern Ireland.</p>
     </div>
 
-    <ul class="mt-10 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+    <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <li class="on-dark flex flex-col rounded-md bg-navy p-7 text-paper md:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-9">
+        <span class="grid size-14 place-items-center rounded-md bg-emerald text-[1.75rem] text-white" aria-hidden="true">
+          <Icon name="install" />
+        </span>
+        <h3 class="mt-6 text-2xl text-white">{featured.title}</h3>
+        <p class="mt-3 text-paper/90">{featured.text}</p>
+        <div class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row lg:flex-col">
+          <a href="#overview-title" class="btn btn-on-dark">See what’s included</a>
+          <a href={featured.href} class="btn border-paper/70 text-white hover:bg-white hover:text-navy">
+            Request a call back<span class="sr-only"> about a new installation</span>
+          </a>
+        </div>
+      </li>
       {work.map((w) => (
-        <li class="bg-white p-6 sm:last:col-span-2 lg:last:col-span-1">
-          <h3 class="text-lg">{w.title}</h3>
-          <p class="mt-1 text-sm text-muted">{w.text}</p>
+        <li class="flex flex-col rounded-md border border-line bg-white p-7">
+          <span class="grid size-12 place-items-center rounded-md bg-mint text-[1.5rem] text-emerald-ink" aria-hidden="true">
+            <Icon name={w.icon} />
+          </span>
+          <h3 class="mt-5 text-xl">{w.title}</h3>
+          <p class="mt-2 text-muted">{w.text}</p>
+          <a href={formLink(w.interest)} class="link mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 font-semibold">
+            Ask about {w.title.toLowerCase()}<Icon name="arrow" />
+          </a>
         </li>
       ))}
     </ul>
-
   </div>
 </section>

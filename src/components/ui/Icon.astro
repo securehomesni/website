@@ -5,7 +5,7 @@
  */
 type IconName =
   | 'phone' | 'check' | 'mail' | 'clock' | 'pin' | 'external' | 'alert' | 'home' | 'cross'
-  | 'door' | 'car' | 'path' | 'moon' | 'homes';
+  | 'door' | 'car' | 'path' | 'moon' | 'homes' | 'install' | 'wrench' | 'upgrade' | 'calendar' | 'takeover' | 'arrow';
 interface Props {
   name: IconName;
   class?: string;
@@ -27,6 +27,13 @@ const paths: Record<IconName, string> = {
   path: 'M9 20.5c0-4 6-5 6-9s-3-5-3-8M5 20.5c0-3 1-5 3-7M19 20.5c0-3-1-5-3-7',
   moon: 'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z',
   homes: 'M2.5 12 7.5 8l5 4M4.5 10.5v9h6v-9M11.5 12l5-4 5 4M13.5 10.5v9h6v-9M2.5 19.5h19',
+  install: 'M3.5 11 12 4l8.5 7M6 9v11h12V9M12 11.5v6M9 14.5h6',
+  // wrench adapted from Lucide (ISC licence)
+  wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z',
+  upgrade: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM12 16V8M8.5 11.5 12 8l3.5 3.5',
+  calendar: 'M4.5 6h15v14h-15zM4.5 10h15M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4',
+  takeover: 'M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1M17.5 3.5v3.5H14M6.5 20.5V17H10',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
 };
 const filled = name === 'phone';
 ---

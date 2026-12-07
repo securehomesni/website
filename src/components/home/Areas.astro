@@ -11,8 +11,10 @@ import AreasMap from '../AreasMap.astro';
 
 interface Props {
   title?: string;
+  /** Replaces the default intro line */
+  intro?: string;
 }
-const { title = 'Areas we cover' } = Astro.props;
+const { title = 'Areas we cover', intro } = Astro.props;
 
 const locations = await getCollection('locations');
 const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase() === town.toLowerCase());
@@ -22,7 +24,7 @@ const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase(
     <div class="lg:col-span-5">
       <h2 id="areas-title" class="text-3xl tracking-display">{title}</h2>
       <p class="mt-5 text-lg">
-        We cover homes across <Placeholder note="Service area">{site.areaSummary}</Placeholder>, from our base in {site.address.locality}.
+        {intro ? intro : <>We cover homes across <Placeholder note="Service area">{site.areaSummary}</Placeholder>, from our base in {site.address.locality}.</>}
       </p>
       <ul class="mt-8 columns-1 gap-8 min-[400px]:columns-2" aria-label="Towns we cover">
         {site.areas.map((town) => {

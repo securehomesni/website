@@ -5,8 +5,8 @@
  * Headline, three short points, Call and Request a call back, then the trust row at the bottom:
  * Google rating, the "operated by" line, the SSAIB logo and an optional specialism (e.g. Hikvision).
  *
- * The photo runs edge to edge: on wide screens it fills the right-hand half to the top, bottom
- * and side of the hero, fading into the navy behind the text; on phones it sits across the top.
+ * The photo runs edge to edge: on wide screens it fills the right-hand half of the hero, heavily
+ * faded into the navy; on smaller screens it sits behind the whole banner under a navy overlay.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -29,7 +29,9 @@ const { title, points, image, imageAlt, breadcrumbs, brand } = Astro.props;
 ---
 <Breadcrumbs items={breadcrumbs} />
 <section aria-labelledby="page-hero-title" class="on-dark relative isolate overflow-hidden bg-navy text-paper">
-  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+  <!-- Phones and tablets: the photo sits behind the whole banner under a navy overlay.
+       Wide screens: it fills the right-hand half, faded into the navy so the text side stays calm. -->
+  <div class="absolute inset-0 -z-10 lg:left-1/2">
     <Image
       src={image}
       alt={imageAlt}
@@ -37,13 +39,13 @@ const { title, points, image, imageAlt, breadcrumbs, brand } = Astro.props;
       sizes="(min-width: 64rem) 50vw, 100vw"
       loading="eager"
       fetchpriority="high"
-      class="aspect-[16/9] w-full object-cover sm:aspect-[21/9] lg:aspect-auto lg:h-full"
+      class="h-full w-full object-cover"
     />
-    <!-- Fade into the navy: downwards on phones, leftwards on wide screens -->
-    <div class="absolute inset-0 bg-linear-to-t from-navy via-navy/10 via-30% to-transparent lg:bg-linear-to-r lg:from-navy lg:via-navy/20 lg:via-25% lg:to-transparent lg:to-50%" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-navy/85 lg:bg-navy/45" aria-hidden="true"></div>
+    <div class="absolute inset-0 hidden bg-linear-to-r from-navy via-navy/70 via-30% to-navy/10 lg:block" aria-hidden="true"></div>
   </div>
 
-  <div class="wrap relative pt-4 pb-12 lg:flex lg:min-h-[36rem] lg:items-center lg:py-16">
+  <div class="wrap relative py-12 md:py-16 lg:flex lg:min-h-[36rem] lg:items-center lg:py-16">
     <div class="lg:w-1/2 lg:pr-12">
       <h1 id="page-hero-title" class="text-3xl tracking-display text-white md:text-[3.25rem] md:leading-[1.04]">{title}</h1>
       <ul class="mt-6 space-y-3 text-lg text-paper/90">

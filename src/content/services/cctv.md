@@ -1,9 +1,9 @@
 ---
 title: CCTV systems
 shortTitle: CCTV
-summary: HD and 4K cameras placed to cover the doors, drive and garden you care about, with live viewing and recordings on your phone.
-metaTitle: CCTV Systems for Homes in Belfast and Northern Ireland
-metaDescription: Home CCTV systems fitted by local SSAIB-registered engineers. HD and 4K cameras, phone viewing, no monthly fees for recordings. Hikvision specialists.
+summary: HD and 4K CCTV for homes across Northern Ireland, placed to cover the doors, drive and garden you care about, with live viewing and recordings on your phone.
+metaTitle: Home CCTV Systems in Northern Ireland
+metaDescription: Home CCTV installation across Northern Ireland by local SSAIB-registered engineers. HD and 4K cameras, phone viewing, no monthly recording fees.
 order: 1
 featured: true
 heroImage: ../../assets/work/cctv-hero.jpg
@@ -11,7 +11,7 @@ heroImageAlt: "A turret CCTV camera fitted to the stone wall of a rural home, wi
 heroPoints:
   - HD and 4K cameras, viewable on your phone
   - Recordings saved at home, with no monthly fee
-  - Free survey, fixed written quote and a 12-month guarantee
+  - Free survey and fixed quote from local engineers across Northern Ireland
 noun: CCTV systems
 coverage:
   title: The whole home, within easy view
@@ -23,7 +23,7 @@ coverage:
     - { icon: moon, title: After dark, text: "Night vision on every camera, and clearer colour pictures where there’s security lighting." }
     - { icon: homes, title: Neighbouring homes and shared areas, text: "For terraces, semis and apartments: cameras set up for your door, your parking space and your side of a shared entry." }
 comparison:
-  title: Fitted by us or a DIY kit?
+  title: Professional installation vs DIY camera kits
   intro: DIY camera kits like Ring, Eufy and Blink are easy to buy online. Here’s how a professionally fitted system compares.
   them: Typical DIY camera kit
   rows:
@@ -56,6 +56,10 @@ faqs:
     answer: >-
       We're Hikvision specialists, so most of our systems use Hikvision cameras and recorders. We'll recommend
       what suits your home on your free survey.
+  - question: Do you cover my area?
+    answer: >-
+      We fit and look after CCTV in homes across Northern Ireland, from our base in Belfast.
+      See <a href='/areas/'>the areas we cover</a>, or call us and we'll let you know.
   - question: Is it legal to have CCTV on my house?
     answer: >-
       Yes. If your cameras only record your own property, data protection law doesn't apply to the footage.

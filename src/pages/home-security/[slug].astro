@@ -1,8 +1,9 @@
 ---
 /**
  * Individual service pages: /home-security/cctv/ etc.
- * Layout: breadcrumbs, hero, what's included, coverage and comparison (if set), our services, our process,
- * system demo, locations, FAQs, related services, final call to action.
+ * Layout: breadcrumbs, hero, our services, what's included in a new installation, coverage (if set),
+ * system demo, comparison (if set), our process, FAQs, locations, related services, final call to action.
+ * Optimised for Northern Ireland as a whole; the location pages target individual towns.
  * The sections between the hero and the final call to action alternate paper and white backgrounds.
  * Content comes from the frontmatter of src/content/services/*.md.
  */
@@ -43,11 +44,11 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
   description={entry.data.metaDescription}
   schema={[
     breadcrumbSchema(crumbs, siteUrl),
-    serviceSchema({ name: entry.data.title, description: entry.data.summary, path }, siteUrl),
+    serviceSchema({ name: entry.data.title, description: entry.data.summary, path, region: 'Northern Ireland' }, siteUrl),
   ]}
 >
   <PageHero
-    title={`${entry.data.title} in Belfast and Northern Ireland`}
+    title={`${entry.data.title} in Northern Ireland`}
     points={entry.data.heroPoints}
     image={entry.data.heroImage}
     imageAlt={entry.data.heroImageAlt}
@@ -56,13 +57,12 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
   />
 
   <div class="alternate-sections">
+    <ServiceWork entry={entry} />
     <ServiceOverview entry={entry} />
     <ServiceCoverage entry={entry} />
-    <ServiceCompare entry={entry} />
-    <ServiceWork entry={entry} />
-    <Process />
     <SystemDemo title="See it working with the rest of your system" />
-    <Areas title="Locations we serve" />
+    <ServiceCompare entry={entry} />
+    <Process />
     {entry.data.faqs.length > 0 && (
       <Faq
         title={`${entry.data.title}: common questions`}
@@ -70,6 +70,10 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
         intro="Can’t see your question? Call us or request a call back and we’ll be happy to help."
       />
     )}
+    <Areas
+      title={`${entry.data.shortTitle} across Northern Ireland`}
+      intro={`From our base in Belfast, we fit and look after ${entry.data.noun} in homes across Northern Ireland. These are the areas we visit most.`}
+    />
     <RelatedServices entry={entry} />
   </div>
   <FinalCta />

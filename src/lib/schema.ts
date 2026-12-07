@@ -69,7 +69,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[], siteUr
 }
 
 export function serviceSchema(
-  opts: { name: string; description: string; path: string; areas?: string[] },
+  opts: { name: string; description: string; path: string; areas?: string[]; region?: string },
   siteUrl: URL,
 ) {
   const base = siteUrl.href.replace(/\/$/, '');
@@ -80,6 +80,8 @@ export function serviceSchema(
     description: opts.description,
     url: new URL(opts.path, siteUrl).href,
     provider: { '@id': `${base}/#business` },
-    areaServed: (opts.areas ?? site.areas).map((name) => ({ '@type': 'City', name })),
+    areaServed: opts.region
+      ? { '@type': 'AdministrativeArea', name: opts.region }
+      : (opts.areas ?? site.areas).map((name) => ({ '@type': 'City', name })),
   };
 }
