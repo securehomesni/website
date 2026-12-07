@@ -6,7 +6,8 @@
  *
  * Desktop: each drop-down is a button that shows a panel of links (disclosure pattern).
  * It opens on click, Enter/Space or Down arrow, and on hover with a mouse; Escape closes it.
- * Mobile: the menu button shows every link, with sub-links indented under their section.
+ * Mobile: the menu button shows the top-level links; Services and Areas we cover open and close
+ * in place to show their sub-links (the section with the current page starts open).
  */
 import { getCollection } from 'astro:content';
 import { site, nav, ctaLabel, servicesBase } from '../config/site';
@@ -126,18 +127,38 @@ const currentClass = 'text-white underline decoration-emerald-soft decoration-2 
   <div id="mobile-menu" class="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-white/10 bg-navy lg:hidden" hidden data-menu>
     <nav aria-label="Main (mobile)" class="wrap py-4">
       <ul class="divide-y divide-white/10">
-        {menu.map((item) => (
-          <li class="py-1">
-            <a
-              href={item.href}
-              aria-current={path === item.href ? 'page' : undefined}
-              class="flex min-h-12 items-center text-lg font-semibold text-white hover:text-emerald-soft aria-[current=page]:text-emerald-soft"
-            >
-              {item.label}
-            </a>
-            {item.children.length > 1 && (
-              <ul class="mb-2 border-l border-white/15 pl-4">
-                {item.children.slice(1).map((child) => (
+        {menu.map((item, i) => {
+          if (item.children.length === 0) {
+            return (
+              <li class="py-1">
+                <a
+                  href={item.href}
+                  aria-current={path === item.href ? 'page' : undefined}
+                  class="flex min-h-12 items-center text-lg font-semibold text-white hover:text-emerald-soft aria-[current=page]:text-emerald-soft"
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          }
+          // Sections with sub-links open and close in place; the current page's section starts open
+          const inSection = item.children.some((child) => child.href === path);
+          return (
+            <li class="py-1">
+              <button
+                type="button"
+                class="group/sub flex min-h-12 w-full items-center justify-between gap-4 text-left text-lg font-semibold text-white hover:text-emerald-soft"
+                aria-expanded={inSection ? 'true' : 'false'}
+                aria-controls={`mobile-sub-${i}`}
+                data-sub-toggle
+              >
+                {item.label}
+                <svg viewBox="0 0 20 20" class="size-5 shrink-0 transition-transform group-aria-expanded/sub:rotate-180 motion-reduce:transition-none" aria-hidden="true" focusable="false">
+                  <path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul id={`mobile-sub-${i}`} class="mb-2 border-l border-white/15 pl-4" hidden={!inSection}>
+                {item.children.map((child) => (
                   <li>
                     <a
                       href={child.href}
@@ -149,9 +170,9 @@ const currentClass = 'text-white underline decoration-emerald-soft decoration-2 
                   </li>
                 ))}
               </ul>
-            )}
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
       <div class="mt-4 grid gap-3 pb-2 sm:hidden">
         <a href={quoteHref} class="btn btn-on-dark w-full">{ctaLabel}</a>
@@ -186,6 +207,16 @@ const currentClass = 'text-white underline decoration-emerald-soft decoration-2 
         setOpen(false);
         toggle.focus();
       }
+    });
+
+    // Sections with sub-links (Services, Areas we cover) open and close in place
+    menu.querySelectorAll<HTMLButtonElement>('[data-sub-toggle]').forEach((button) => {
+      const list = document.getElementById(button.getAttribute('aria-controls')!);
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        if (list) list.hidden = !open;
+      });
     });
 
     // Close after following a link
