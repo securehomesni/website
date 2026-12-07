@@ -38,7 +38,7 @@ const work: Card[] = [
   { icon: 'wrench', title: 'Repairs', text: `Faults found and fixed, on ${noun} we fitted and ones we didn’t.`, interest: 'A repair or upgrade' },
   { icon: 'upgrade', title: 'Upgrades', text: `Add to what you have, or replace older ${noun} with modern equipment.`, interest: 'A repair or upgrade' },
   { icon: 'calendar', title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.`, interest: 'Servicing' },
-  { icon: 'takeover', title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
+  { icon: 'takeover', title: 'Takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.`, interest: 'Taking over an existing system' },
 ];
 
 // Bundle prompt: shown on the CCTV, alarm and lighting pages when the bundle builder is on
@@ -94,22 +94,28 @@ const heading = (headings[entry.id] ?? 'Our services') + (place ? ` in ${place}`
       )}
     </div>
 
-    <!-- Lesser options: help with an existing system -->
-    <div class="mt-12">
-      <h3 class="text-lg">Already have a system?</h3>
-      <ul class="mt-4 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-        {work.map((w) => (
-          <li class="border-b border-line py-5 sm:pr-6 lg:border-b-0">
-            <p class="flex items-center gap-2.5 font-semibold text-navy">
-              <Icon name={w.icon} class="text-emerald-ink" />{w.title}
-            </p>
-            <p class="mt-1 text-sm text-muted">{w.text}</p>
-            <a href={formLink(w.interest)} class="link mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">
-              Ask about {w.title.toLowerCase()}<Icon name="arrow" />
-            </a>
-          </li>
-        ))}
-      </ul>
+    <!-- Help with an existing system, in the same card style as the two above -->
+    <div class="mt-5 rounded-md border border-line bg-white p-7 sm:p-9 lg:p-10">
+      <span class="grid size-12 place-items-center rounded-md bg-mint text-[1.5rem] text-emerald-ink" aria-hidden="true">
+        <Icon name="wrench" />
+      </span>
+      <div>
+          <h3 class="mt-6 text-2xl">Already have a system?</h3>
+          <p class="mt-3 max-w-2xl">We look after {noun} we fitted and ones other companies fitted.</p>
+          <ul class="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+            {work.map((w) => (
+              <li class="border-t border-line pt-5 pb-2">
+                <p class="flex items-center gap-2.5 font-semibold text-navy">
+                  <Icon name={w.icon} class="text-emerald-ink" />{w.title}
+                </p>
+                <p class="mt-1 text-sm text-muted">{w.text}</p>
+                <a href={formLink(w.interest)} class="link mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold">
+                  Ask about {w.title.toLowerCase()}<Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+      </div>
     </div>
   </div>
 </section>

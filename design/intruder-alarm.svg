@@ -50,21 +50,23 @@
     <path d="M430 690q-20 46 0 92"/><path d="M590 690q20 46 0 92"/>
   </g>
 
-  <!-- hand and sleeve reaching in from the bottom right, sized to match the keypad -->
-  <path d="M1600 1040 810 870 770 1000 1600 1200Z" fill="url(#sleeve)"/>
-  <path d="M810 870 770 1000" stroke="#2a4d7a" stroke-width="24" stroke-linecap="round"/>
-  <g stroke-linecap="round" fill="none">
-    <!-- curled fingers -->
-    <path d="M690 975 645 955" stroke="#d29f7d" stroke-width="38"/>
-    <path d="M680 935 632 915" stroke="#d8a888" stroke-width="40"/>
-    <path d="M672 895 625 872" stroke="#dfb192" stroke-width="40"/>
-    <!-- pointing finger, its tip on the 8 key -->
-    <path d="M660 850 532 756" stroke="#e6bd9d" stroke-width="40"/>
-    <!-- thumb -->
-    <path d="M740 860 700 815" stroke="#dcac8b" stroke-width="36"/>
+  <!-- hand reaching up from the bottom of the picture, fingertip on the 8 key -->
+  <g transform="translate(666.8 936.4) rotate(-118.0)">
+    <!-- sleeve, running off the bottom edge -->
+    <rect x="-420" y="-74" width="350" height="148" fill="url(#sleeve)"/>
+    <rect x="-96" y="-74" width="26" height="148" rx="8" fill="#2a4d7a"/>
+    <!-- palm -->
+    <rect x="-76" y="-62" width="150" height="128" rx="52" fill="#e6bd9d"/>
+    <!-- three fingers curled into the palm -->
+    <g fill="#d8a888">
+      <rect x="48" y="-14" width="52" height="26" rx="13"/>
+      <rect x="44" y="14" width="52" height="26" rx="13"/>
+      <rect x="36" y="42" width="50" height="24" rx="12"/>
+    </g>
+    <!-- pointing finger -->
+    <path d="M50 -36H228" stroke="#e6bd9d" stroke-width="34" stroke-linecap="round"/>
+    <path d="M202 -44h18" stroke="#f3d7c3" stroke-width="10" stroke-linecap="round"/>
+    <!-- thumb resting along the side -->
+    <path d="M-10 -58 64 -58" stroke="#dcac8b" stroke-width="28" stroke-linecap="round"/>
   </g>
-  <!-- back of the hand -->
-  <ellipse cx="730" cy="920" rx="88" ry="76" transform="rotate(-22 730 920)" fill="#e6bd9d"/>
-  <!-- fingernail -->
-  <path d="M538 758 552 768" stroke="#f3d7c3" stroke-width="16" stroke-linecap="round"/>
 </svg>
