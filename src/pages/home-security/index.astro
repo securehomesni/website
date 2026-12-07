@@ -37,9 +37,11 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
     imageAlt="Red-brick terraced houses with chimneys in Belfast"
     breadcrumbs={crumbs}
   />
-  <Services />
-  <Process />
-  <Areas title="Locations we serve" />
-  <Faq title="Home security questions" items={serviceFaqs} />
+  <div class="alternate-sections">
+    <Services />
+    <Process />
+    <Areas title="Locations we serve" />
+    <Faq title="Home security questions" items={serviceFaqs} />
+  </div>
   <FinalCta />
 </BaseLayout>

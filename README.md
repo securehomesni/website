@@ -117,7 +117,10 @@ Top-level links are `nav` in `src/config/site.ts`. The Services and Areas drop-d
 The rating, review count and Google profile link are `reviews` in `src/config/site.ts`. Every review mention links there, with the line "Secure Homes NI is operated by Unified Integrated Systems" (from `operator`). Keep the rating and count in step with the Google profile.
 
 ### Hikvision and Pyronix logos
-Put the official logo files (from the manufacturers, e.g. their installer portals) in `public/brands/`, then set `logo` for each brand in `brands` in `src/config/site.ts`, e.g. `'/brands/hikvision.svg'`. Until then the names show as text. Each brand appears on the service page named in its `service` field (Hikvision on CCTV, Pyronix on intruder alarms).
+Put the official logo files (from the manufacturers, e.g. their installer portals) in `public/brands/`, then set `logo` for each brand in `brands` in `src/config/site.ts`, e.g. `'/brands/hikvision.svg'`. Until then the names show as text. Each brand appears small in the hero trust row of the service page named in its `service` field (Hikvision on CCTV, Pyronix on intruder alarms), beside the SSAIB logo on navy, so use a white or light version of each logo.
+
+### Service pages
+Built from `src/content/services/*.md`. Order: breadcrumb bar, hero (rating, SSAIB logo and specialist brand at the bottom), what's included, then `coverage` and `comparison` if the file has them (the CCTV page has both), our services, our process, system demo, locations, FAQs, related services and the final call to action. The sections between the hero and the final call to action alternate paper and white backgrounds (`.alternate-sections` in `global.css`). Keep the `comparison` rows accurate and fair, and have them reviewed before launch.
 
 ### Areas map
 The map in "Areas we cover" is drawn from `src/data/geo.ts`: the whole of Northern Ireland inside a dashed circle, with a marker for every town in `site.areas` and labels for the five set in `components/AreasMap.astro`. To put a new town on it, add it to `site.areas` and its longitude and latitude to `towns`.

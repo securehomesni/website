@@ -412,3 +412,14 @@
     outline-offset: 2px;
   }
 }
+
+/* Alternating section backgrounds on inner pages: wrap the sections between the hero and the
+   final call to action in <div class="alternate-sections">. Unlayered, so it wins over the
+   sections' own background and border utilities. */
+.alternate-sections > section {
+  background-color: var(--color-paper);
+  border-width: 0;
+}
+.alternate-sections > section:nth-of-type(even) {
+  background-color: var(--color-white);
+}

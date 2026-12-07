@@ -6,7 +6,6 @@
 import type { CollectionEntry } from 'astro:content';
 import CtaPanel from '../CtaPanel.astro';
 import Icon from '../ui/Icon.astro';
-import BrandPanel from './BrandPanel.astro';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -44,18 +43,16 @@ const { summary, overview } = entry.data;
       ))}
     </ul>
 
-    <BrandPanel service={entry.id} />
-
-    <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
-      {overview.note && (
-        <aside aria-labelledby="note-title" class="rounded-md border border-line border-l-4 border-l-emerald bg-white p-6 md:p-8 lg:col-span-7">
+    {overview.note ? (
+      <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <aside aria-labelledby="note-title" class="rounded-md border border-line bg-white p-6 md:p-8 lg:col-span-7">
           <h3 id="note-title" class="text-xl">{overview.note.title}</h3>
           <p class="prose-content mt-3" set:html={overview.note.text} />
         </aside>
-      )}
-      <div class:list={[overview.note ? 'lg:col-span-5' : 'lg:col-span-6']}>
-        <CtaPanel />
+        <div class="lg:col-span-5"><CtaPanel /></div>
       </div>
-    </div>
+    ) : (
+      <div class="mt-14"><CtaPanel wide /></div>
+    )}
   </div>
 </section>

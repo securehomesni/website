@@ -1,21 +1,26 @@
 ---
 /**
  * Individual service pages: /home-security/cctv/ etc.
- * Layout: hero, what's included, our services, our process, system demo, locations, FAQs, final call to action.
- * Content comes from the frontmatter of src/content/services/*.md (hero, overview, FAQs).
+ * Layout: breadcrumbs, hero, what's included, coverage and comparison (if set), our services, our process,
+ * system demo, locations, FAQs, related services, final call to action.
+ * The sections between the hero and the final call to action alternate paper and white backgrounds.
+ * Content comes from the frontmatter of src/content/services/*.md.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceOverview from '../../components/service/ServiceOverview.astro';
 import ServiceWork from '../../components/service/ServiceWork.astro';
+import ServiceCoverage from '../../components/service/ServiceCoverage.astro';
+import ServiceCompare from '../../components/service/ServiceCompare.astro';
+import RelatedServices from '../../components/service/RelatedServices.astro';
 import Process from '../../components/home/Process.astro';
 import SystemDemo from '../../components/home/SystemDemo.astro';
 import Areas from '../../components/home/Areas.astro';
 import Faq from '../../components/home/Faq.astro';
 import FinalCta from '../../components/home/FinalCta.astro';
 import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
-import { servicesBase } from '../../config/site';
+import { site, servicesBase } from '../../config/site';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -23,7 +28,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-
+const brand = site.brands.find((b) => b.service === entry.id);
 
 const path = `${servicesBase}/${entry.id}/`;
 const crumbs = [
@@ -47,20 +52,25 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
     image={entry.data.heroImage}
     imageAlt={entry.data.heroImageAlt}
     breadcrumbs={crumbs}
+    brand={brand}
   />
 
-  <ServiceOverview entry={entry} />
-
-  <ServiceWork entry={entry} />
-  <Process />
-  <SystemDemo title="See it working with the rest of your system" />
-  <Areas title="Locations we serve" />
-  {entry.data.faqs.length > 0 && (
-    <Faq
-      title={`${entry.data.title}: common questions`}
-      items={entry.data.faqs}
-      intro="Can’t see your question? Call us or request a call back and we’ll be happy to help."
-    />
-  )}
+  <div class="alternate-sections">
+    <ServiceOverview entry={entry} />
+    <ServiceCoverage entry={entry} />
+    <ServiceCompare entry={entry} />
+    <ServiceWork entry={entry} />
+    <Process />
+    <SystemDemo title="See it working with the rest of your system" />
+    <Areas title="Locations we serve" />
+    {entry.data.faqs.length > 0 && (
+      <Faq
+        title={`${entry.data.title}: common questions`}
+        items={entry.data.faqs}
+        intro="Can’t see your question? Call us or request a call back and we’ll be happy to help."
+      />
+    )}
+    <RelatedServices entry={entry} />
+  </div>
   <FinalCta />
 </BaseLayout>

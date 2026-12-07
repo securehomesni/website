@@ -1,0 +1,35 @@
+---
+/**
+ * Breadcrumb bar: its own light strip across the top of inner pages, under the header,
+ * kept separate from the page hero. The last item is the current page.
+ */
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  items: { name: string; path: string }[];
+}
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <nav aria-label="Breadcrumb" class="border-b border-line bg-white">
+    <ol class="wrap flex min-h-12 flex-wrap items-center gap-x-1 gap-y-1 py-2 text-sm text-muted">
+      {items.map((crumb, i) => (
+        <li class="inline-flex items-center gap-1">
+          {i > 0 && (
+            <svg viewBox="0 0 16 16" class="size-4 text-line-strong" aria-hidden="true" focusable="false">
+              <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          )}
+          {i < items.length - 1 ? (
+            <a class="inline-flex min-h-6 items-center gap-1.5 rounded-sm px-1 text-ink underline-offset-4 hover:text-emerald-ink hover:underline" href={crumb.path}>
+              {i === 0 && <Icon name="home" />}
+              {crumb.name}
+            </a>
+          ) : (
+            <span aria-current="page" class="px-1 font-semibold text-navy">{crumb.name}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

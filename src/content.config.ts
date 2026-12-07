@@ -30,6 +30,26 @@ const services = defineCollection({
       included: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(9),
       note: z.object({ title: z.string(), text: z.string() }).optional(),
     }),
+    // Optional "what we can cover" section, e.g. front doors, driveways, after dark.
+    // icon: one of the names in src/components/ui/Icon.astro.
+    coverage: z.object({
+      title: z.string(),
+      intro: z.string(),
+      items: z.array(z.object({
+        title: z.string(),
+        text: z.string(),
+        icon: z.enum(['door', 'car', 'path', 'moon', 'homes', 'home', 'check']).default('check'),
+      })).min(2).max(8),
+    }).optional(),
+    // Optional comparison table, e.g. a professionally fitted system against a DIY kit.
+    // Keep every row accurate and fair; it's comparative advertising.
+    comparison: z.object({
+      title: z.string(),
+      intro: z.string(),
+      them: z.string(), // column heading for the alternative, e.g. "Typical DIY camera kit"
+      rows: z.array(z.object({ label: z.string(), us: z.string(), them: z.string() })).min(2),
+      footnote: z.string().optional(),
+    }).optional(),
     // Questions shown on the service page. Answers can contain simple HTML links.
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     placeholder: z.boolean().default(false), // true until real copy is supplied

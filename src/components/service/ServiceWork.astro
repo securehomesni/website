@@ -1,11 +1,9 @@
 ---
 /**
  * Service page "Our services" section: the kinds of work we do for this service,
- * then links to the other home security services.
+ * Related services are a separate section (RelatedServices.astro).
  */
-import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { servicesBase } from '../../config/site';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -20,10 +18,6 @@ const work = [
   { title: 'Servicing', text: `Regular checks that keep your ${noun} working and insurers happy.` },
   { title: 'System takeovers', text: `We take over ${noun} fitted by other companies, including ones that have stopped trading.` },
 ];
-
-const others = (await getCollection('services'))
-  .filter((s) => s.data.featured && s.id !== entry.id)
-  .sort((a, b) => a.data.order - b.data.order);
 ---
 <section aria-labelledby="work-title" class="border-t border-line py-section">
   <div class="wrap">
@@ -41,30 +35,5 @@ const others = (await getCollection('services'))
       ))}
     </ul>
 
-    {others.length > 0 && (
-      <div class="mt-16">
-        <h3 class="text-xl">Other home security services</h3>
-        <ul class="mt-6 grid gap-8 md:grid-cols-2">
-          {others.map((s) => (
-            <li class="grid grid-cols-[7rem_1fr] items-start gap-5 sm:grid-cols-[10rem_1fr]">
-              <Image
-                src={s.data.heroImage}
-                alt=""
-                widths={[240, 400]}
-                sizes="10rem"
-                class="aspect-[4/3] w-full rounded-md object-cover"
-                loading="lazy"
-              />
-              <div>
-                <h4 class="text-lg font-bold text-navy">
-                  <a class="hover:text-emerald-ink hover:underline" href={`${servicesBase}/${s.id}/`}>{s.data.title}</a>
-                </h4>
-                <p class="mt-1 text-sm text-muted">{s.data.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
   </div>
 </section>

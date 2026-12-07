@@ -1,0 +1,43 @@
+---
+/**
+ * Related services: the other home security services, shown just before the final call to action.
+ */
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { servicesBase } from '../../config/site';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+}
+const { entry } = Astro.props;
+const others = (await getCollection('services'))
+  .filter((s) => s.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+{others.length > 0 && (
+  <section aria-labelledby="related-title" class="py-section">
+    <div class="wrap">
+      <h2 id="related-title" class="text-3xl tracking-display">Related services</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {others.map((s) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-md border border-line bg-white">
+            <Image
+              src={s.data.heroImage}
+              alt=""
+              widths={[400, 640, 800]}
+              sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 100vw"
+              class="aspect-[16/9] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl">
+                <a class="after:absolute after:inset-0 group-hover:text-emerald-ink group-hover:underline" href={`${servicesBase}/${s.id}/`}>{s.data.title}</a>
+              </h3>
+              <p class="mt-2 text-muted">{s.data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

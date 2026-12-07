@@ -1,0 +1,57 @@
+---
+/**
+ * Comparison table on a service page, e.g. our CCTV against a typical DIY camera kit.
+ * Content: `comparison` in the service's Markdown frontmatter.
+ * Comparisons must be accurate, fair and checkable (CAP Code). Have them reviewed before launch.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { site, ctaLabel, ctaHref } from '../../config/site';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+}
+const { entry } = Astro.props;
+const comparison = entry.data.comparison;
+---
+{comparison && (
+  <section aria-labelledby="service-compare-title" class="py-section">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <h2 id="service-compare-title" class="text-3xl tracking-display">{comparison.title}</h2>
+        <p class="mt-5 text-lg">{comparison.intro}</p>
+      </div>
+
+      <!-- Scrolls sideways on small screens; focusable so keyboard users can scroll it too -->
+      <div class="mt-10 overflow-x-auto rounded-md border border-line bg-white" role="region" aria-labelledby="service-compare-caption" tabindex="0">
+        <table class="w-full min-w-[40rem] border-collapse text-left">
+          <caption id="service-compare-caption" class="sr-only">{site.name} compared with a {comparison.them.toLowerCase()}</caption>
+          <thead>
+            <tr class="border-b border-line">
+              <th scope="col" class="w-[22%] p-4"><span class="sr-only">Feature</span></th>
+              <th scope="col" class="w-[39%] bg-navy p-4 text-white">{site.name}</th>
+              <th scope="col" class="p-4 text-navy">{comparison.them}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((row) => (
+              <tr class="border-b border-line last:border-b-0">
+                <th scope="row" class="p-4 align-top text-sm font-semibold text-navy">{row.label}</th>
+                <td class="bg-mint p-4 align-top font-semibold text-navy">
+                  <span class="flex gap-2"><Icon name="check" class="mt-1 text-emerald-ink" />{row.us}</span>
+                </td>
+                <td class="p-4 align-top text-ink">{row.them}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {comparison.footnote && <p class="mt-4 max-w-3xl text-sm text-muted">{comparison.footnote}</p>}
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+        <a href={site.phone.href} class="link whitespace-nowrap font-semibold">or call {site.phone.display}</a>
+      </div>
+    </div>
+  </section>
+)}
