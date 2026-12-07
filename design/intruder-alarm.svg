@@ -50,21 +50,21 @@
     <path d="M430 690q-20 46 0 92"/><path d="M590 690q20 46 0 92"/>
   </g>
 
-  <!-- hand and sleeve reaching in from the bottom right -->
-  <path d="M1600 820 1110 990 1170 1200H1600Z" fill="url(#sleeve)"/>
-  <path d="M1110 990 1170 1200" stroke="#2a4d7a" stroke-width="26" stroke-linecap="round"/>
+  <!-- hand and sleeve reaching in from the bottom right, sized to match the keypad -->
+  <path d="M1600 1040 810 870 770 1000 1600 1200Z" fill="url(#sleeve)"/>
+  <path d="M810 870 770 1000" stroke="#2a4d7a" stroke-width="24" stroke-linecap="round"/>
   <g stroke-linecap="round" fill="none">
     <!-- curled fingers -->
-    <path d="M1030 1040 960 1020" stroke="#d29f7d" stroke-width="46"/>
-    <path d="M1025 995 950 972" stroke="#d8a888" stroke-width="48"/>
-    <path d="M1020 950 945 925" stroke="#dfb192" stroke-width="50"/>
-    <!-- pointing finger -->
-    <path d="M1010 900 532 742" stroke="#e6bd9d" stroke-width="54"/>
+    <path d="M690 975 645 955" stroke="#d29f7d" stroke-width="38"/>
+    <path d="M680 935 632 915" stroke="#d8a888" stroke-width="40"/>
+    <path d="M672 895 625 872" stroke="#dfb192" stroke-width="40"/>
+    <!-- pointing finger, its tip on the 8 key -->
+    <path d="M660 850 532 756" stroke="#e6bd9d" stroke-width="40"/>
     <!-- thumb -->
-    <path d="M1085 925 1015 880" stroke="#dcac8b" stroke-width="44"/>
+    <path d="M740 860 700 815" stroke="#dcac8b" stroke-width="36"/>
   </g>
   <!-- back of the hand -->
-  <ellipse cx="1075" cy="975" rx="105" ry="92" transform="rotate(-18 1075 975)" fill="#e6bd9d"/>
+  <ellipse cx="730" cy="920" rx="88" ry="76" transform="rotate(-22 730 920)" fill="#e6bd9d"/>
   <!-- fingernail -->
-  <path d="M542 732 566 740" stroke="#f3d7c3" stroke-width="22" stroke-linecap="round"/>
+  <path d="M538 758 552 768" stroke="#f3d7c3" stroke-width="16" stroke-linecap="round"/>
 </svg>
