@@ -23,7 +23,7 @@ import Process from '../../../components/home/Process.astro';
 import Faq from '../../../components/home/Faq.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
 import { breadcrumbSchema, serviceSchema } from '../../../lib/schema';
-import { site, locationServices, locationServiceTitles } from '../../../config/site';
+import { locationServices, locationServiceTitles } from '../../../config/site';
 
 export async function getStaticPaths() {
   const locations = await getCollection('locations');
@@ -45,7 +45,6 @@ const localText =
   local?.intro ??
   `We fit and look after ${service.data.noun} for homes in ${town}${location.data.nearby.length ? ` and nearby areas like ${location.data.nearby.slice(0, 2).join(' and ')}` : ''}, from our base in Belfast.`;
 
-const brand = site.brands.find((b) => b.service === service.id);
 const bundleLeads: Record<string, 'cameras' | 'sensors' | 'lights'> = { cctv: 'cameras', 'intruder-alarms': 'sensors' };
 
 const path = `/areas/${location.id}/${service.id}/`;
@@ -71,12 +70,11 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
     points={[
       service.data.heroPoints[0],
       service.data.heroPoints[1],
-      `Free survey and fixed quote from local engineers covering ${town}`,
+      `Local engineers covering ${town}`,
     ]}
     image={service.data.heroImage}
     imageAlt={service.data.heroImageAlt}
     breadcrumbs={crumbs}
-    brand={brand}
   />
   <div class="alternate-sections">
     <ServiceWork entry={service} place={town} />

@@ -9,9 +9,9 @@ featured: true
 heroImage: ../../assets/work/work-cctv-graphic.jpg
 heroImageAlt: "Illustration of a turret CCTV camera on a brick wall at night, recording"
 heroPoints:
-  - HD and 4K cameras, viewable on your phone
-  - Recordings saved at home, with no monthly fee
-  - Free survey and fixed quote from local engineers across Northern Ireland
+  - HD and 4K cameras
+  - Watch live on your phone
+  - No monthly recording fees
 noun: CCTV systems
 coverage:
   title: The whole home, within easy view

@@ -9,9 +9,9 @@ featured: true
 heroImage: ../../assets/work/work-lighting.jpg
 heroImageAlt: "Illustration of a home at night, with a motion-sensor floodlight lighting the drive and a camera beside it"
 heroPoints:
-  - LED lights with motion sensors for your doors, drive and garden
-  - Set up to work with your CCTV for clearer night-time pictures
-  - Angled away from your neighbours' windows
+  - Motion-sensor LED lights
+  - Clearer CCTV pictures at night
+  - Low running costs
 noun: security lights
 faqs:
   - question: Will the lights come on for passing cars or cats?

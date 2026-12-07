@@ -74,7 +74,7 @@ export const site = {
   reviews: {
     platform: 'Google',
     rating: '4.9', // PLACEHOLDER: never publish a rating you can't link to
-    count: '120', // PLACEHOLDER
+    count: '67', // PLACEHOLDER: keep in step with the Google profile
     url: 'https://maps.google.com/?cid=919859653801671580&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA&hl=en-GB&source=apiv3',
   },
 
@@ -151,6 +151,16 @@ export const servicesBase = '/home-security';
 
 // Services that get their own page for each location, e.g. /areas/bangor/cctv/.
 // Security lighting and repairs deliberately don't: they link to the main service page instead.
+// Option ticked on the call-back form for each service (must match forms/QuoteForm.astro)
+export const serviceInterest: Record<string, string> = {
+  cctv: 'CCTV',
+  'intruder-alarms': 'Intruder alarm',
+  'security-lighting': 'Security lighting',
+};
+/** Link to the call-back form with options ticked, e.g. quoteLink('CCTV') */
+export const quoteLink = (...interests: string[]) =>
+  `/contact/?${interests.map((i) => `interest=${encodeURIComponent(i).replace(/%20/g, '+')}`).join('&')}#quote`;
+
 export const locationServices = ['cctv', 'intruder-alarms'];
 // Page titles for those pages: "CCTV Installation in Bangor"
 export const locationServiceTitles: Record<string, string> = {

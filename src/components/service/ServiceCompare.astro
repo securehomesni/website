@@ -48,9 +48,9 @@ const comparison = entry.data.comparison;
       </div>
       {comparison.footnote && <p class="mt-4 max-w-3xl text-sm text-muted">{comparison.footnote}</p>}
 
-      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
-        <a href={site.phone.href} class="link whitespace-nowrap font-semibold">or call {site.phone.display}</a>
+        <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
       </div>
     </div>
   </section>

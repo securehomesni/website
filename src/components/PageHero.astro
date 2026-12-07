@@ -22,10 +22,8 @@ interface Props {
   image: ImageMetadata;
   imageAlt: string;
   breadcrumbs: { name: string; path: string }[];
-  /** The equipment brand we specialise in, shown small beside the SSAIB logo (site.brands) */
-  brand?: { name: string; role: string; logo: string };
 }
-const { title, points, image, imageAlt, breadcrumbs, brand } = Astro.props;
+const { title, points, image, imageAlt, breadcrumbs } = Astro.props;
 ---
 <Breadcrumbs items={breadcrumbs} />
 <section aria-labelledby="page-hero-title" class="on-dark relative isolate overflow-hidden bg-navy text-paper">
@@ -61,20 +59,27 @@ const { title, points, image, imageAlt, breadcrumbs, brand } = Astro.props;
         <a href={ctaHref} class="btn border-paper/70 px-6 text-lg text-white hover:bg-white hover:text-navy">{ctaLabel}</a>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-t border-white/15 pt-6">
+      <div class="mt-10 border-t border-white/15 pt-6">
         <GoogleRating tone="dark" />
-        <div class="flex shrink-0 items-center gap-4">
-          <SsaibLogo height={44} />
-          {brand && (
-            <p class="flex max-w-[11rem] flex-col gap-1 border-l border-white/20 pl-4 text-sm leading-snug text-paper/90">
-              {brand.logo
-                ? <img src={brand.logo} alt={brand.name} class="h-6 w-auto self-start" loading="lazy" decoding="async" />
-                : <span class="font-bold text-white">{brand.name}</span>}
-              <span>{brand.role.charAt(0).toUpperCase() + brand.role.slice(1)}</span>
-            </p>
-          )}
-        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Trust strip: directly under the banner, separate from it -->
+<div class="on-dark border-t border-white/10 bg-navy-deep text-paper">
+  <div class="wrap flex flex-col gap-5 py-6 md:flex-row md:items-center md:gap-10">
+    <a href={site.ssaib.url} class="inline-flex shrink-0 items-center gap-4 rounded-sm">
+      <SsaibLogo height={44} alt="SSAIB certified" />
+      <span class="text-sm leading-snug">
+        <span class="block font-semibold text-white">SSAIB-registered installer</span>
+        <span class="block text-paper/80 underline underline-offset-4">Check our registration</span>
+      </span>
+    </a>
+    <ul class="grid gap-x-8 gap-y-2 text-sm text-paper/90 sm:grid-cols-3 md:border-l md:border-white/15 md:pl-10" aria-label="What you get">
+      <li class="flex items-center gap-2"><Icon name="check" class="text-emerald-soft" />Free home survey</li>
+      <li class="flex items-center gap-2"><Icon name="check" class="text-emerald-soft" />Fixed written quote</li>
+      <li class="flex items-center gap-2"><Icon name="check" class="text-emerald-soft" />12-month guarantee</li>
+    </ul>
+  </div>
+</div>

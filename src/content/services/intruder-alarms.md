@@ -9,9 +9,9 @@ featured: true
 heroImage: ../../assets/work/work-alarm-graphic.jpg
 heroImageAlt: "Illustration of a hand setting a home alarm on a keypad by the front door"
 heroPoints:
-  - Wired and wireless alarms, set and unset from your phone
-  - Pet-friendly sensors that don't go off when the cat walks past
-  - Fitted by local SSAIB-registered engineers across Northern Ireland
+  - Wired or wireless alarms
+  - Set and unset from your phone
+  - Pet-friendly sensors
 noun: alarms
 faqs:
   - question: "Wired or wireless: which is better?"

@@ -22,7 +22,7 @@ import Areas from '../../components/home/Areas.astro';
 import Faq from '../../components/home/Faq.astro';
 import FinalCta from '../../components/home/FinalCta.astro';
 import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
-import { site, servicesBase } from '../../config/site';
+import { servicesBase } from '../../config/site';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -30,7 +30,6 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const brand = site.brands.find((b) => b.service === entry.id);
 // The bundle builder shows on the CCTV, alarm and lighting pages, with this service first
 const bundleLeads: Record<string, 'cameras' | 'sensors' | 'lights'> = { cctv: 'cameras', 'intruder-alarms': 'sensors', 'security-lighting': 'lights' };
 const bundleLead = bundleLeads[entry.id];
@@ -57,7 +56,6 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
     image={entry.data.heroImage}
     imageAlt={entry.data.heroImageAlt}
     breadcrumbs={crumbs}
-    brand={brand}
   />
 
   <div class="alternate-sections">

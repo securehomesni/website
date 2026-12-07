@@ -8,7 +8,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../ui/Icon.astro';
 import Placeholder from '../ui/Placeholder.astro';
-import { site } from '../../config/site';
+import { site, quoteLink, serviceInterest } from '../../config/site';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -23,13 +23,8 @@ const headings: Record<string, string> = {
   'security-lighting': 'Security lighting services',
 };
 
-// Interest ticked on the call-back form (must match the labels in forms/QuoteForm.astro)
-const installInterest: Record<string, string> = {
-  cctv: 'CCTV',
-  'intruder-alarms': 'Intruder alarm',
-  'security-lighting': 'Security lighting',
-};
-const formLink = (interest: string) => `/contact/?interest=${encodeURIComponent(interest).replace(/%20/g, '+')}#quote`;
+const formLink = quoteLink;
+const installInterest = serviceInterest;
 
 type Card = { icon: 'wrench' | 'upgrade' | 'calendar' | 'takeover'; title: string; text: string; interest: string };
 

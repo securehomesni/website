@@ -6,6 +6,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../ui/Icon.astro';
+import { site, quoteLink, serviceInterest } from '../../config/site';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -19,6 +20,12 @@ const coverage = entry.data.coverage;
       <div class="lg:col-span-5">
         <h2 id="coverage-title" class="text-3xl tracking-display">{coverage.title}</h2>
         <p class="mt-5 text-lg">{coverage.intro}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <a href={quoteLink(serviceInterest[entry.id] ?? 'CCTV')} class="btn btn-primary">
+            Book a free survey<span class="sr-only"> for {entry.data.noun}</span>
+          </a>
+          <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
+        </div>
       </div>
       <ul class="grid content-start gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7">
         {coverage.items.map((item) => (
