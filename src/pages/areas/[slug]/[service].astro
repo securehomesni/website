@@ -60,7 +60,7 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 <BaseLayout
   title={`${titleCase(label)} in ${town}`}
-  description={`${label} for homes in ${town}, by SSAIB-registered engineers. Free home survey, fixed written quote and a 12-month guarantee.`}
+  description={`${label} for homes in ${town}, by SSAIB-registered engineers. Free home survey, fixed quote and a 12-month guarantee.`}
   schema={[
     breadcrumbSchema(crumbs, siteUrl),
     serviceSchema({ name: pageTitle, description: service.data.summary, path, areas: [town] }, siteUrl),
@@ -93,7 +93,7 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
     {bundleLeads[service.id] && (
       <BundleBuilder
         lead={bundleLeads[service.id]}
-        intro={`Start with ${service.data.noun} and add what else your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed written quote after a free survey.`}
+        intro={`Start with ${service.data.noun} and add what else your home needs. The more you combine, the bigger your discount. We’ll confirm the final price in a fixed quote after a free survey.`}
       />
     )}
     <ServiceCompare entry={service} />

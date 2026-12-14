@@ -92,7 +92,7 @@ export const site = {
     { title: 'Free home surveys', text: 'An engineer visits, walks round with you and recommends only what your home needs. No charge and no obligation.' },
     { title: '12-month guarantee', text: 'Every installation is guaranteed for 12 months, covering both equipment and workmanship.' },
     { title: 'Homeowner focused', text: 'Systems designed around how your family lives, explained in plain English, with an app that’s simple to use.' },
-    { title: 'Competitive prices', text: 'Fixed written quotes with no hidden extras, and no monthly fees unless you choose monitoring or servicing.' },
+    { title: 'Competitive prices', text: 'Fixed quotes with no hidden extras, and no monthly fees unless you choose monitoring or servicing.' },
     { title: 'Excellent aftercare', text: 'Help on the phone when you need it, servicing plans, and the same team looking after your system for years.' },
   ],
 
@@ -138,7 +138,7 @@ export const site = {
     cameras: { start: 2, max: 16 },
     sensors: { start: 4, max: 20 },
     lights: { start: 1, max: 10 },
-    terms: 'Your discount is applied to the equipment and installation on your fixed written quote, after a free survey.', // PLACEHOLDER
+    terms: 'Your discount is applied to the equipment and installation on your fixed quote, after a free survey.', // PLACEHOLDER
   },
 
   social: {

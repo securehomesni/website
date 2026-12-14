@@ -33,7 +33,7 @@ comparison:
     - { label: Connection, us: "Cameras wired to the recorder, so they don’t rely on your Wi-Fi", them: "Usually rely on your home Wi-Fi" }
     - { label: Recording, us: "Can record around the clock, saved on a recorder in your home", them: "Often saves short clips when it detects motion" }
     - { label: Monthly fees, us: "No subscription to save or replay recordings", them: "Many brands charge a subscription to save and replay recordings" }
-    - { label: Up-front cost, us: "A fixed written quote, with fitting included", them: "Usually cheaper to buy" }
+    - { label: Up-front cost, us: "A fixed quote, with fitting included", them: "Usually cheaper to buy" }
     - { label: When something goes wrong, us: "Our own engineers and a 12-month guarantee", them: "The manufacturer’s online or phone support" }
   footnote: "DIY kits vary, so check the details of any kit you’re considering."
 faqs:

@@ -33,7 +33,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: 'Is the survey really free?',
     answer:
-      "Yes. There's no charge and no obligation. An engineer visits, looks at your home with you, and sends a fixed written quote afterwards.",
+      "Yes. There's no charge and no obligation. An engineer visits, looks at your home with you, and sends a fixed quote afterwards.",
   },
 ];
 
@@ -43,7 +43,7 @@ export const serviceFaqs: { question: string; answer: string }[] = [
     question: 'How much does a home security system cost?',
     // PLACEHOLDER: add typical price ranges if you're happy to publish them
     answer:
-      'It depends on the size of your home and what you want to protect. After a free survey we send a fixed written quote, so you know the full price before any work starts. You can also <a href="/#bundle">build your own bundle</a> to see the discount for combining services.',
+      'It depends on the size of your home and what you want to protect. After a free survey we send a fixed quote, so you know the full price before any work starts. You can also <a href="/#bundle">build your own bundle</a> to see the discount for combining services.',
   },
   {
     question: 'Do I need CCTV, an alarm or both?',
