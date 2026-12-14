@@ -76,6 +76,14 @@ export const site = {
     rating: '4.9', // PLACEHOLDER: never publish a rating you can't link to
     count: '67', // PLACEHOLDER: keep in step with the Google profile
     url: 'https://maps.google.com/?cid=919859653801671580&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA&hl=en-GB&source=apiv3',
+    // Shown on the location pages until there's a review from that area. This one was left for
+    // Unified Integrated Systems (the operator), so the page says so. Replace with a local
+    // Secure Homes NI review when there is one, and set `forOperator` to false.
+    featured: {
+      name: 'Nick Martin',
+      text: 'Aaron and his team did a great job. The system install was quick and clean and fits right in with no mess. They were also very helpful in providing advice and tidying up some issues from previous contractors without being asked so I’m very pleased. Would definitely recommend.',
+      forOperator: true,
+    },
   },
 
   // "Why customers choose us" on the homepage. Keep each one concrete and provable.

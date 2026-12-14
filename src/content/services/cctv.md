@@ -69,7 +69,7 @@ overview:
   facts:
     - { label: Cameras, value: HD and 4K }
     - { label: Recordings, value: Saved at home }
-    - { label: Typical fitting, value: "[One day]" }
+    - { label: Typical fitting, value: 4 to 8 hours }
     - { label: Guarantee, value: 12 months }
   included:
     - { title: Cameras chosen for each spot, text: "Wide-angle, zoom or low-light cameras, all with night vision." }

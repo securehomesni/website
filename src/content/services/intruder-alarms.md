@@ -39,7 +39,7 @@ overview:
   facts:
     - { label: Alarm type, value: Wired or wireless }
     - { label: Phone app, value: Set and unset anywhere }
-    - { label: Typical fitting, value: "[One day]" }
+    - { label: Typical fitting, value: 4 to 8 hours }
     - { label: Guarantee, value: 12 months }
   included:
     - { title: Door and window sensors, text: "On the entry points that matter, planned on your survey." }

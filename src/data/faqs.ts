@@ -27,9 +27,8 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: 'How long does installation take?',
-    // PLACEHOLDER: confirm typical timings
     answer:
-      'Most homes take one day for CCTV or an alarm, and up to two days for both. We agree a date that suits you when you accept the quote.',
+      'A typical CCTV or alarm installation takes 4 to 8 hours, so we’re usually finished in a day. Larger or combined systems can take longer, and your quote will say. We agree a date that suits you when you accept it.',
   },
   {
     question: 'Is the survey really free?',
