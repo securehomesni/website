@@ -6,7 +6,7 @@
  *
  * Desktop: each drop-down is a button that shows a panel of links (disclosure pattern).
  * It opens on click, Enter/Space or Down arrow, and on hover with a mouse; Escape closes it.
- * Mobile: the menu button shows the top-level links; Services and Areas we cover open and close
+ * Mobile: the menu button opens a full-screen menu (the page behind stays put) with the top-level links; Services and Areas we cover open and close
  * in place to show their sub-links (the section with the current page starts open).
  */
 import { getCollection } from 'astro:content';
@@ -124,7 +124,7 @@ const currentClass = 'text-white underline decoration-emerald-soft decoration-2 
     </div>
   </div>
 
-  <div id="mobile-menu" class="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-white/10 bg-navy lg:hidden" hidden data-menu>
+  <div id="mobile-menu" class="fixed inset-x-0 top-(--header-height) bottom-0 z-50 overflow-y-auto overscroll-contain border-t border-white/10 bg-navy lg:hidden" hidden data-menu>
     <nav aria-label="Main (mobile)" class="wrap py-4">
       <ul class="divide-y divide-white/10">
         {menu.map((item, i) => {
@@ -190,9 +190,13 @@ const currentClass = 'text-white underline decoration-emerald-soft decoration-2 
     const openIcon = toggle.querySelector('[data-icon-open]');
     const closeIcon = toggle.querySelector('[data-icon-close]');
 
+    const header = toggle.closest('header');
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
+      // The menu covers the screen below the header, and the page behind it doesn't scroll
+      if (open && header) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
       menu.hidden = !open;
+      document.body.classList.toggle('overflow-hidden', open);
       openIcon?.classList.toggle('hidden', open);
       closeIcon?.classList.toggle('hidden', !open);
     };
