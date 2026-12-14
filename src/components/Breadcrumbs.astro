@@ -2,6 +2,8 @@
 /**
  * Breadcrumb bar: its own light strip across the top of inner pages, under the header,
  * kept separate from the page hero. The last item is the current page.
+ * Always one line: on phones, Home shrinks to its icon, crumbs between the first and the last two
+ * are hidden, and if it's still too long the names are cut short with an ellipsis (the parent first).
  */
 import Icon from './ui/Icon.astro';
 
@@ -12,24 +14,28 @@ const { items } = Astro.props;
 ---
 {items.length > 0 && (
   <nav aria-label="Breadcrumb" class="border-b border-line bg-white">
-    <ol class="wrap flex min-h-12 flex-wrap items-center gap-x-1 gap-y-1 py-2 text-sm text-muted">
-      {items.map((crumb, i) => (
-        <li class="inline-flex items-center gap-1">
-          {i > 0 && (
-            <svg viewBox="0 0 16 16" class="size-4 text-line-strong" aria-hidden="true" focusable="false">
-              <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          )}
-          {i < items.length - 1 ? (
-            <a class="inline-flex min-h-6 items-center gap-1.5 rounded-sm px-1 text-ink underline-offset-4 hover:text-emerald-ink hover:underline" href={crumb.path}>
-              {i === 0 && <Icon name="home" />}
-              {crumb.name}
-            </a>
-          ) : (
-            <span aria-current="page" class="px-1 font-semibold text-navy">{crumb.name}</span>
-          )}
-        </li>
-      ))}
+    <ol class="wrap flex min-h-12 flex-nowrap items-center gap-x-1 overflow-hidden py-2 text-sm whitespace-nowrap text-muted">
+      {items.map((crumb, i) => {
+        const last = i === items.length - 1;
+        const hideOnPhone = i > 0 && i < items.length - 2;
+        return (
+          <li class:list={['items-center gap-1', hideOnPhone ? 'hidden sm:inline-flex' : 'inline-flex', i === 0 ? 'shrink-0' : last ? 'min-w-0' : 'min-w-0 shrink-[3]']}>
+            {i > 0 && (
+              <svg viewBox="0 0 16 16" class="size-4 shrink-0 text-line-strong" aria-hidden="true" focusable="false">
+                <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+            {!last ? (
+              <a class="inline-flex min-h-6 min-w-0 items-center gap-1.5 rounded-sm px-1 text-ink underline-offset-4 hover:text-emerald-ink hover:underline" href={crumb.path}>
+                {i === 0 && <Icon name="home" class="shrink-0" />}
+                <span class:list={[i === 0 ? 'sr-only sm:not-sr-only' : 'truncate']}>{crumb.name}</span>
+              </a>
+            ) : (
+              <span aria-current="page" class="truncate px-1 font-semibold text-navy">{crumb.name}</span>
+            )}
+          </li>
+        );
+      })}
     </ol>
   </nav>
 )}
