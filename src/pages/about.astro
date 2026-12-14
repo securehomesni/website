@@ -22,28 +22,6 @@ const crumbs = [
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const { director, operator } = site;
 
-const principles = [
-  {
-    icon: 'home',
-    title: 'Only what your home needs',
-    text: 'We walk round with you and recommend only what makes sense for your home, and we’ll tell you if something isn’t worth the money.',
-  },
-  {
-    icon: 'check',
-    title: 'A fixed quote',
-    text: 'The price we quote is the price you pay, with no hidden extras and no monthly fees unless you choose them.',
-  },
-  {
-    icon: 'wrench',
-    title: 'One team throughout',
-    text: 'The same team surveys, fits and looks after your system, so there’s always someone who knows it.',
-  },
-  {
-    icon: 'door',
-    title: 'Simple to live with',
-    text: 'We set everything up, show you the app and make sure everyone at home knows how it works before we leave.',
-  },
-] as const;
 ---
 <BaseLayout
   title="About Us: Home Security Installers in Northern Ireland"
@@ -67,16 +45,22 @@ const principles = [
           <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
         </div>
       </div>
-      <figure class="lg:col-span-5">
+      <figure class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <!-- Offset navy panel behind the photo, with a green accent -->
+        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-md bg-navy sm:translate-x-6 sm:translate-y-6" aria-hidden="true"></div>
+        <div class="absolute -top-3 -left-3 size-16 rounded-md bg-emerald sm:-top-4 sm:-left-4 sm:size-20" aria-hidden="true"></div>
         <Image
           src={aaron}
           alt={`${director.name}, founder of ${operator.name}, standing beside a van`}
           widths={[400, 640, 900]}
-          sizes="(min-width: 64rem) 30rem, 100vw"
+          sizes="(min-width: 64rem) 30rem, 28rem"
           loading="eager"
-          class="aspect-[4/5] w-full rounded-md object-cover object-[50%_25%]"
+          class="relative aspect-[4/5] w-full rounded-md object-cover object-[50%_25%]"
         />
-        <figcaption class="mt-3 text-sm text-muted">{director.name}, founder</figcaption>
+        <figcaption class="absolute bottom-6 left-0 -translate-x-3 rounded-md bg-white px-5 py-3 shadow-[0_12px_30px_-12px_rgb(12_24_37/0.45)] sm:-translate-x-6">
+          <span class="block font-bold text-navy">{director.name}</span>
+          <span class="block text-sm text-muted">Founder</span>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -98,6 +82,10 @@ const principles = [
               fit in with your house, and are looked after for years by the same team.
             </p>
           </div>
+          <a href={site.ssaib.url} class="mt-8 inline-flex items-center gap-3 rounded-md bg-navy py-2 pr-4 pl-3 text-sm font-semibold text-white hover:bg-navy-deep">
+            <SsaibLogo height={30} alt="SSAIB certified" />
+            SSAIB registered: check our registration
+          </a>
         </div>
         <figure class="lg:col-span-6">
           <svg viewBox="0 0 48 36" class="h-8 w-11 text-emerald" aria-hidden="true" focusable="false">
@@ -116,43 +104,24 @@ const principles = [
       </div>
     </section>
 
-    <!-- How we work -->
-    <section aria-labelledby="principles-title" class="py-section">
+    <!-- Commercial work goes to Unified Integrated Systems -->
+    <section aria-labelledby="commercial-title" class="py-section">
       <div class="wrap">
-        <h2 id="principles-title" class="text-3xl tracking-display">How we work</h2>
-        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map((p) => (
-            <li class="rounded-md border border-line bg-white p-7">
-              <span class="grid size-12 place-items-center rounded-md bg-mint text-[1.5rem] text-emerald-ink" aria-hidden="true">
-                <Icon name={p.icon} />
-              </span>
-              <h3 class="mt-5 text-xl">{p.title}</h3>
-              <p class="mt-2 text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- Accreditation -->
-    <section aria-labelledby="accreditation-title" class="py-section">
-      <div class="wrap">
-        <div class="on-dark grid gap-8 rounded-md bg-navy p-8 text-paper sm:p-10 md:grid-cols-[auto_1fr] md:items-center md:gap-12 lg:p-12">
-          <SsaibLogo height={88} alt="SSAIB certified" />
-          <div>
-            <h2 id="accreditation-title" class="text-2xl text-white md:text-3xl">SSAIB registered</h2>
-            <p class="mt-3 max-w-2xl text-paper/90">
-              SSAIB is an independent certification body. It regularly inspects our installations and how we work,
-              so you can be confident your system is fitted properly.
-            </p>
-            <a href={site.ssaib.url} class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline underline-offset-4 hover:text-emerald-soft">
-              Check our registration<Icon name="arrow" />
-            </a>
+        <div class="flex flex-col gap-6 rounded-md border border-line bg-white p-7 sm:p-9 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div class="flex flex-col gap-5 sm:flex-row">
+            <span class="grid size-12 shrink-0 place-items-center rounded-md bg-mint text-[1.5rem] text-emerald-ink" aria-hidden="true">
+              <Icon name="homes" />
+            </span>
+            <div>
+              <h2 id="commercial-title" class="text-2xl">Security for a business?</h2>
+              <p class="mt-2 max-w-2xl">
+                {site.name} works on homes only. Commercial security, from CCTV and alarms to access control and
+                remote monitoring, is handled by {operator.name}.
+              </p>
+            </div>
           </div>
+          <a href={operator.url} class="btn btn-primary shrink-0">Visit {operator.name}</a>
         </div>
-        <p class="mt-6 text-sm text-muted">
-          {site.name} is operated by <a class="link" href={operator.url}>{operator.name}</a>.
-        </p>
       </div>
     </section>
   </div>
