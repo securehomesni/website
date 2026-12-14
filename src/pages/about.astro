@@ -7,7 +7,6 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import SsaibLogo from '../components/SsaibLogo.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import Icon from '../components/ui/Icon.astro';
 import Placeholder from '../components/ui/Placeholder.astro';
@@ -32,20 +31,18 @@ const { director, operator } = site;
 
   <!-- Intro with Aaron's photo -->
   <section aria-labelledby="about-title" class="bg-white py-section">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-7">
+    <!-- Phones: text, then the photo, then the buttons. Wide screens: text and buttons left, photo right. -->
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:grid-rows-[1fr_auto_1fr] lg:gap-x-16 lg:gap-y-0">
+      <div class="lg:col-span-7 lg:row-start-2">
         <h1 id="about-title" class="text-4xl tracking-display md:text-[3.25rem] md:leading-[1.04]">About {site.name}</h1>
         <p class="mt-6 text-xl leading-relaxed">
           {site.name} is the home security side of <a class="link" href={operator.url}>{operator.name}</a>,
           the company {director.name} founded in Newtownards. We fit and look after CCTV, intruder alarms and
-          security lighting for homes right across Northern Ireland.
+          security lighting for homes right across Northern Ireland, and we’re
+          <a class="link font-semibold" href={site.ssaib.url}>SSAIB registered</a>, so our work is independently inspected.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
-          <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
-        </div>
       </div>
-      <figure class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+      <figure class="relative mx-auto w-full max-w-md lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:max-w-none lg:self-center">
         <!-- Offset navy panel behind the photo, with a green accent -->
         <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-md bg-navy sm:translate-x-6 sm:translate-y-6" aria-hidden="true"></div>
         <div class="absolute -top-3 -left-3 size-16 rounded-md bg-emerald sm:-top-4 sm:-left-4 sm:size-20" aria-hidden="true"></div>
@@ -62,6 +59,11 @@ const { director, operator } = site;
           <span class="block text-sm text-muted">Founder</span>
         </figcaption>
       </figure>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:col-span-7 lg:col-start-1 lg:row-start-3 lg:self-start lg:pt-8">
+        <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+        <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
+      </div>
     </div>
   </section>
 
@@ -82,10 +84,6 @@ const { director, operator } = site;
               fit in with your house, and are looked after for years by the same team.
             </p>
           </div>
-          <a href={site.ssaib.url} class="mt-8 inline-flex items-center gap-3 rounded-md bg-navy py-2 pr-4 pl-3 text-sm font-semibold text-white hover:bg-navy-deep">
-            <SsaibLogo height={30} alt="SSAIB certified" />
-            SSAIB registered: check our registration
-          </a>
         </div>
         <figure class="lg:col-span-6">
           <svg viewBox="0 0 48 36" class="h-8 w-11 text-emerald" aria-hidden="true" focusable="false">
@@ -101,6 +99,11 @@ const { director, operator } = site;
             <span class="block text-muted">Founder, {operator.name}</span>
           </figcaption>
         </figure>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:col-span-7 lg:col-start-1 lg:row-start-3 lg:self-start lg:pt-8">
+        <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+        <a href={site.phone.href} class="link inline-flex min-h-11 items-center self-center whitespace-nowrap font-semibold sm:self-auto">or call {site.phone.display}</a>
+      </div>
       </div>
     </section>
 
