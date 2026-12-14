@@ -18,6 +18,7 @@ import ServiceCompare from '../../../components/service/ServiceCompare.astro';
 import LocalIntro from '../../../components/location/LocalIntro.astro';
 import LocationServices from '../../../components/location/LocationServices.astro';
 import LocationReview from '../../../components/location/LocationReview.astro';
+import CrimeFigures from '../../../components/location/CrimeFigures.astro';
 import SystemDemo from '../../../components/home/SystemDemo.astro';
 import BundleBuilder from '../../../components/home/BundleBuilder.astro';
 import Process from '../../../components/home/Process.astro';
@@ -86,6 +87,7 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
       text={localText}
       placeholder={!local}
     />
+    <CrimeFigures town={town} />
     <LocationReview />
     <ServiceOverview entry={service} />
     <ServiceCoverage entry={service} />
