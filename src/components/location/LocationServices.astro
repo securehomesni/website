@@ -1,12 +1,12 @@
 ---
 /**
- * Services in a location, each card with a link and a call-back button. The card titles don't repeat
+ * Services in a location, each card with a Find out more button. The card titles don't repeat
  * the town (it reads unnaturally); CCTV and intruder alarms still link to their own page for the town
  * (/areas/<town>/<service>/); the others link to the main service page.
  */
 import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { servicesBase, locationServices, quoteLink, serviceInterest } from '../../config/site';
+import { servicesBase, locationServices } from '../../config/site';
 import Icon from '../ui/Icon.astro';
 
 interface Props {
@@ -29,7 +29,6 @@ const services = (await getCollection('services'))
       title: s.data.title,
       // Screen readers hear which page the link goes to, e.g. "CCTV systems in Bangor"
       context: local ? ` in ${town}` : '',
-      quote: quoteLink(...(serviceInterest[s.id] ? [serviceInterest[s.id]] : [])),
       href: local ? `/areas/${location.id}/${s.id}/` : `${servicesBase}/${s.id}/`,
       summary: s.data.summary,
     };
@@ -57,11 +56,8 @@ const services = (await getCollection('services'))
               <a class="hover:text-emerald-ink hover:underline" href={s.href}>{s.title}<span class="sr-only">{s.context}</span></a>
             </h3>
             <p class="mt-2 text-sm text-muted">{s.summary}</p>
-            <div class="mt-auto flex flex-col gap-2 pt-6">
-              <a href={s.quote} class="btn btn-primary w-full">
-                Request a call back<span class="sr-only"> about {s.title.toLowerCase()}</span>
-              </a>
-              <a href={s.href} class="link inline-flex min-h-11 items-center justify-center gap-1.5 font-semibold">
+            <div class="mt-auto pt-6">
+              <a href={s.href} class="btn btn-primary w-full">
                 Find out more<span class="sr-only"> about {s.title.toLowerCase()}{s.context}</span><Icon name="arrow" />
               </a>
             </div>
