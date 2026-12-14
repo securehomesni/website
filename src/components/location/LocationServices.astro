@@ -1,11 +1,13 @@
 ---
 /**
- * Services in a location. CCTV and intruder alarms link to their own page for the town
+ * Services in a location, each card with a link and a call-back button. The card titles don't repeat
+ * the town (it reads unnaturally); CCTV and intruder alarms still link to their own page for the town
  * (/areas/<town>/<service>/); the others link to the main service page.
  */
 import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { servicesBase, locationServices } from '../../config/site';
+import { servicesBase, locationServices, quoteLink, serviceInterest } from '../../config/site';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   location: CollectionEntry<'locations'>;
@@ -24,7 +26,10 @@ const services = (await getCollection('services'))
     return {
       id: s.id,
       image: s.data.heroImage,
-      title: local ? `${s.data.title} in ${town}` : s.data.title,
+      title: s.data.title,
+      // Screen readers hear which page the link goes to, e.g. "CCTV systems in Bangor"
+      context: local ? ` in ${town}` : '',
+      quote: quoteLink(...(serviceInterest[s.id] ? [serviceInterest[s.id]] : [])),
       href: local ? `/areas/${location.id}/${s.id}/` : `${servicesBase}/${s.id}/`,
       summary: s.data.summary,
     };
@@ -38,7 +43,7 @@ const services = (await getCollection('services'))
     </div>
     <ul class:list={['mt-10 grid gap-6 md:grid-cols-2', services.length > 3 ? 'xl:grid-cols-4' : 'lg:grid-cols-3']}>
       {services.map((s) => (
-        <li class="group relative flex flex-col overflow-hidden rounded-md border border-line bg-white">
+        <li class="flex flex-col overflow-hidden rounded-md border border-line bg-white">
           <Image
             src={s.image}
             alt=""
@@ -49,9 +54,17 @@ const services = (await getCollection('services'))
           />
           <div class="flex flex-1 flex-col p-6">
             <h3 class="text-xl">
-              <a class="after:absolute after:inset-0 group-hover:text-emerald-ink group-hover:underline" href={s.href}>{s.title}</a>
+              <a class="hover:text-emerald-ink hover:underline" href={s.href}>{s.title}<span class="sr-only">{s.context}</span></a>
             </h3>
             <p class="mt-2 text-sm text-muted">{s.summary}</p>
+            <div class="mt-auto flex flex-col gap-2 pt-6">
+              <a href={s.quote} class="btn btn-primary w-full">
+                Request a call back<span class="sr-only"> about {s.title.toLowerCase()}</span>
+              </a>
+              <a href={s.href} class="link inline-flex min-h-11 items-center justify-center gap-1.5 font-semibold">
+                Find out more<span class="sr-only"> about {s.title.toLowerCase()}{s.context}</span><Icon name="arrow" />
+              </a>
+            </div>
           </div>
         </li>
       ))}
