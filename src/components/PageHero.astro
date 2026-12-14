@@ -68,7 +68,7 @@ const { title, points, image, imageAlt, breadcrumbs } = Astro.props;
 
 <!-- Trust strip: directly under the banner, separate from it -->
 <div class="on-dark border-t border-white/10 bg-navy-deep text-paper">
-  <div class="wrap flex flex-col gap-5 py-6 md:flex-row md:items-center md:gap-10">
+  <div class="wrap py-5">
     <a href={site.ssaib.url} class="inline-flex shrink-0 items-center gap-4 rounded-sm">
       <SsaibLogo height={44} alt="SSAIB certified" />
       <span class="text-sm leading-snug">
@@ -76,14 +76,5 @@ const { title, points, image, imageAlt, breadcrumbs } = Astro.props;
         <span class="block text-paper/80 underline underline-offset-4">Check our registration</span>
       </span>
     </a>
-    <!-- Phones: three short columns side by side, each tick above its text. Wider: ticks beside the text. -->
-    <ul class="grid grid-cols-3 gap-3 border-t border-white/10 pt-5 text-center text-sm leading-snug text-paper/90 sm:gap-x-8 sm:text-left md:border-t-0 md:border-l md:border-white/15 md:pt-0 md:pl-10" aria-label="What you get">
-      {['Free home survey', 'Fixed written quote', '12-month guarantee'].map((item) => (
-        <li class="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-2">
-          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 text-emerald-soft sm:size-auto sm:bg-transparent" aria-hidden="true"><Icon name="check" /></span>
-          {item}
-        </li>
-      ))}
-    </ul>
   </div>
 </div>
