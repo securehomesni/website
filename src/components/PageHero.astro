@@ -66,15 +66,20 @@ const { title, points, image, imageAlt, breadcrumbs } = Astro.props;
   </div>
 </section>
 
-<!-- Trust strip: directly under the banner, separate from it -->
+<!-- Trust strip: directly under the banner, separate from it. Phones: logo and text stacked tight.
+     Wider screens: logo and name on the left, a line about SSAIB and the link on the right. -->
 <div class="on-dark border-t border-white/10 bg-navy-deep text-paper">
-  <div class="wrap py-5">
-    <a href={site.ssaib.url} class="inline-flex shrink-0 items-center gap-4 rounded-sm">
+  <div class="wrap flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-10 md:py-6">
+    <div class="flex shrink-0 items-center gap-4">
       <SsaibLogo height={44} alt="SSAIB certified" />
-      <span class="text-sm leading-snug">
-        <span class="block font-semibold text-white">SSAIB-registered installer</span>
-        <span class="block text-paper/80 underline underline-offset-4">Check our registration</span>
-      </span>
-    </a>
+      <p class="text-sm leading-snug">
+        <span class="block font-semibold whitespace-nowrap text-white md:text-base">SSAIB-registered installer</span>
+        <a href={site.ssaib.url} class="block text-paper/80 underline underline-offset-4 hover:text-white md:hidden">Check our registration</a>
+      </p>
+    </div>
+    <p class="hidden max-w-xl text-sm leading-relaxed text-paper/85 md:block md:border-l md:border-white/15 md:pl-10">
+      SSAIB is an independent certification body. It regularly inspects our installations and how we work.
+      <a href={site.ssaib.url} class="font-semibold whitespace-nowrap text-white underline underline-offset-4 hover:text-emerald-soft">Check our registration</a>
+    </p>
   </div>
 </div>
