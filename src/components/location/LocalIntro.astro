@@ -35,7 +35,7 @@ const pageFor = (town: string) => locations.find((l) => l.data.name.toLowerCase(
 
       {location.data.nearby.length > 0 && (
         <>
-          <h3 class="mt-8 text-lg">Also covering nearby</h3>
+          <h3 class="mt-8 text-lg">We also work in</h3>
           <ul class="mt-3 flex flex-wrap gap-2">
             {location.data.nearby.map((town) => {
               const page = pageFor(town);

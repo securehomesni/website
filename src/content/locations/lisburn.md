@@ -12,6 +12,4 @@ services:
     intro: "From city-centre homes to houses in the surrounding villages, we design each alarm around how you use your home, with pet-friendly sensors where you need them and app control from anywhere."
 ---
 
-Lisburn mixes older homes around the city centre with the larger developments built around it over the last few decades, and rural homes in the villages beyond. Bigger plots and longer drives often mean planning cameras and lighting a little differently.
-
-Lisburn is a short drive from our base in Belfast, so surveys, installations and repairs are easy to arrange.
+Lisburn is a short drive from our base in Belfast. Whether you’re in the city centre or one of the villages nearby, we’ll walk round with you and suggest only what your home needs.

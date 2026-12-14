@@ -12,6 +12,4 @@ services:
     intro: "From Glengormley to Jordanstown, we design each alarm around how you use your home, with pet-friendly sensors where you need them and an app to set and unset it from anywhere."
 ---
 
-Newtownabbey covers a wide area, from Glengormley and Rathcoole to Jordanstown and Whiteabbey along the shore, with everything from established estates to newer developments. Many homes have a drive at the front and a garden at the back, which is where most systems need to focus.
-
-Newtownabbey is just north of our base in Belfast, so we can get to you quickly for a survey, an installation or a repair.
+We’re just down the road in Belfast, so Glengormley, Jordanstown and the rest of Newtownabbey are easy for us to get to. We’ll walk round with you and suggest only what your home needs.

@@ -12,6 +12,4 @@ services:
     intro: "From seafront terraces to family homes in Ballyholme and Bangor West, we design each alarm around how you use your home, with pet-friendly sensors where you need them and an app to set it from anywhere."
 ---
 
-Bangor has everything from Victorian and Edwardian terraces near the seafront and marina to family homes in Ballyholme, Bangor West and the newer estates on the edge of town. Each needs something different: a terrace might need one camera for the front door and one for the yard, while a detached home with a drive and garden usually needs more.
-
-We're based in Belfast, about half an hour away, so getting to you for a survey, an installation or a repair is straightforward.
+From seafront terraces to family homes in Ballyholme, no two houses in Bangor need quite the same setup. We’ll walk round with you, suggest only what your home needs, and we’re only half an hour away if anything needs sorting later.
