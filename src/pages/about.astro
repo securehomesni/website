@@ -14,13 +14,13 @@ const crumbs = [
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 ---
 <BaseLayout
-  title="About Us: Local Home Security Installers"
-  description={`Meet ${site.name}, a local, SSAIB-registered team installing CCTV and intruder alarms in homes across ${site.areaSummary}.`}
+  title="About Us: Home Security Installers in Northern Ireland"
+  description={`Meet ${site.name}, an SSAIB-registered team installing CCTV and intruder alarms in homes across ${site.areaSummary}.`}
   schema={[breadcrumbSchema(crumbs, siteUrl)]}
 >
   <PageHeader
     title="About us"
-    intro="A local team that surveys, installs and looks after every system ourselves."
+    intro="One team that surveys, installs and looks after every system ourselves."
     breadcrumbs={crumbs}
   />
   <div class="wrap grid gap-12 py-section lg:grid-cols-12">

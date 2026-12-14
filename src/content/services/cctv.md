@@ -3,7 +3,7 @@ title: CCTV systems
 shortTitle: CCTV
 summary: HD and 4K CCTV for homes across Northern Ireland, placed to cover the doors, drive and garden you care about, with live viewing and recordings on your phone.
 metaTitle: Home CCTV Systems in Northern Ireland
-metaDescription: Home CCTV installation across Northern Ireland by local SSAIB-registered engineers. HD and 4K cameras, phone viewing, no monthly recording fees.
+metaDescription: Home CCTV installation across Northern Ireland by SSAIB-registered engineers. HD and 4K cameras, phone viewing, no monthly recording fees.
 order: 1
 featured: true
 heroImage: ../../assets/work/work-cctv-graphic.jpg
@@ -34,7 +34,7 @@ comparison:
     - { label: Recording, us: "Can record around the clock, saved on a recorder in your home", them: "Often saves short clips when it detects motion" }
     - { label: Monthly fees, us: "No subscription to save or replay recordings", them: "Many brands charge a subscription to save and replay recordings" }
     - { label: Up-front cost, us: "A fixed written quote, with fitting included", them: "Usually cheaper to buy" }
-    - { label: When something goes wrong, us: "A local engineer and a 12-month guarantee", them: "The manufacturer’s online or phone support" }
+    - { label: When something goes wrong, us: "Our own engineers and a 12-month guarantee", them: "The manufacturer’s online or phone support" }
   footnote: "DIY kits vary, so check the details of any kit you’re considering."
 faqs:
   - question: How many cameras do I need?

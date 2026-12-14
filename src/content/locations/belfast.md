@@ -2,7 +2,7 @@
 name: Belfast
 county: County Antrim
 metaTitle: Security Company in Belfast
-metaDescription: Local, SSAIB-registered security company for homes in Belfast. CCTV, intruder alarms and security lighting, with free surveys and fixed quotes.
+metaDescription: SSAIB-registered security company for homes in Belfast. CCTV, intruder alarms and security lighting, with free surveys and fixed quotes.
 intro: We install and service CCTV and intruder alarms in homes right across Belfast, from terraces in the city to family homes on the outskirts.
 nearby: [Holywood, Newtownabbey, Dundonald, Carryduff, Lisburn]
 services:

@@ -93,7 +93,7 @@ export const site = {
     { title: '12-month guarantee', text: 'Every installation is guaranteed for 12 months, covering both equipment and workmanship.' },
     { title: 'Homeowner focused', text: 'Systems designed around how your family lives, explained in plain English, with an app that’s simple to use.' },
     { title: 'Competitive prices', text: 'Fixed written quotes with no hidden extras, and no monthly fees unless you choose monitoring or servicing.' },
-    { title: 'Excellent aftercare', text: 'Help on the phone when you need it, servicing plans, and the same local team looking after your system for years.' },
+    { title: 'Excellent aftercare', text: 'Help on the phone when you need it, servicing plans, and the same team looking after your system for years.' },
   ],
 
   // Equipment brands we specialise in, shown on the service page named in `service`
@@ -120,7 +120,7 @@ export const site = {
     name: 'Aaron Ashton',
     role: 'Director',
     quote:
-      'Most homeowners in Northern Ireland don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have a local number to ring. That’s what we build.',
+      'Most homeowners in Northern Ireland don’t want their home to feel like a fortress. They want to see who’s at the door, know the house is fine while they’re away, and have someone to ring if anything goes wrong. That’s what we build.',
   },
 
   // Homepage bundle builder. Customers choose what they need; the discount grows with

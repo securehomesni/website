@@ -3,7 +3,7 @@ title: Security lighting
 shortTitle: Security lighting
 summary: Motion-sensing LED lights that light up your doors, drive and garden when someone approaches, and help your cameras see clearly at night.
 metaTitle: Security Lighting Installation in Northern Ireland
-metaDescription: LED security lights and floodlights with motion sensors, fitted by local SSAIB-registered engineers. Works alongside CCTV. Book a free survey.
+metaDescription: LED security lights and floodlights with motion sensors, fitted by SSAIB-registered engineers. Works alongside CCTV. Book a free survey.
 order: 3
 featured: true
 heroImage: ../../assets/work/work-lighting.jpg

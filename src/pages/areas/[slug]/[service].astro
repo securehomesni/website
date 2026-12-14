@@ -60,7 +60,7 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 <BaseLayout
   title={`${titleCase(label)} in ${town}`}
-  description={`${label} for homes in ${town}, by local SSAIB-registered engineers. Free home survey, fixed written quote and a 12-month guarantee.`}
+  description={`${label} for homes in ${town}, by SSAIB-registered engineers. Free home survey, fixed written quote and a 12-month guarantee.`}
   schema={[
     breadcrumbSchema(crumbs, siteUrl),
     serviceSchema({ name: pageTitle, description: service.data.summary, path, areas: [town] }, siteUrl),
@@ -71,7 +71,7 @@ const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase());
     points={[
       service.data.heroPoints[0],
       service.data.heroPoints[1],
-      `Local engineers covering ${town}`,
+      `Covering ${town} and nearby`,
     ]}
     image={service.data.heroImage}
     imageAlt={service.data.heroImageAlt}

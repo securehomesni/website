@@ -22,7 +22,7 @@ export const competitors = ['Ring', 'Verisure', 'ADT'] as const;
 export const rows: { label: string; us: string; others: [string, string, string] }[] = [
   {
     label: 'Who fits it',
-    us: 'Our own local engineers',
+    us: 'Our own engineers',
     others: ['Designed for you to fit yourself', 'Professional installation', 'Professional installation'],
   },
   {
@@ -47,7 +47,7 @@ export const rows: { label: string; us: string; others: [string, string, string]
   },
   {
     label: 'Who you deal with',
-    us: 'A local team based in Belfast',
+    us: 'A team based in Belfast',
     others: ['A global brand (part of Amazon)', 'A national company', 'A national company'],
   },
 ];

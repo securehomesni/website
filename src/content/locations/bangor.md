@@ -2,7 +2,7 @@
 name: Bangor
 county: County Down
 metaTitle: Security Company in Bangor
-metaDescription: Local, SSAIB-registered security company for homes in Bangor. CCTV, intruder alarms and security lighting, with free surveys and fixed quotes.
+metaDescription: SSAIB-registered security company for homes in Bangor. CCTV, intruder alarms and security lighting, with free surveys and fixed quotes.
 intro: We fit CCTV and intruder alarms for homeowners in Bangor and across North Down.
 nearby: [Holywood, Newtownards, Donaghadee]
 services:

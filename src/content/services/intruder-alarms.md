@@ -3,7 +3,7 @@ title: Intruder alarms
 shortTitle: Intruder alarms
 summary: Wired and wireless alarms for homes across Northern Ireland, designed around how you use your home, so they protect you without false alarms when the cat walks past.
 metaTitle: Intruder Alarm Installation in Northern Ireland
-metaDescription: Home intruder alarms fitted across Northern Ireland by local SSAIB-registered engineers. Wired or wireless, app control and pet-friendly sensors.
+metaDescription: Home intruder alarms fitted across Northern Ireland by SSAIB-registered engineers. Wired or wireless, app control and pet-friendly sensors.
 order: 2
 featured: true
 heroImage: ../../assets/work/work-alarm-graphic.jpg
