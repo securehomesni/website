@@ -141,9 +141,12 @@ export const site = {
     terms: 'Your discount is applied to the equipment and installation on your fixed quote, after a free survey.', // PLACEHOLDER
   },
 
+  // Social profiles shown as icons in the footer. Leave a URL empty to hide that icon.
   social: {
-    facebook: '', // PLACEHOLDER: full URL or leave empty to hide
-    instagram: '', // PLACEHOLDER
+    facebook: '', // PLACEHOLDER: Secure Homes NI Facebook page
+    instagram: '', // PLACEHOLDER: Secure Homes NI Instagram
+    linkedin: '', // PLACEHOLDER: Secure Homes NI LinkedIn page
+    google: 'https://maps.google.com/?cid=919859653801671580', // Google Business Profile
   },
 
   analytics: {
