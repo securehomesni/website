@@ -12,4 +12,4 @@ services:
     intro: "From Glengormley to Jordanstown, we design each alarm around how you use your home, with pet-friendly sensors where you need them and an app to set and unset it from anywhere."
 ---
 
-We’re just down the road in Belfast, so Glengormley, Jordanstown and the rest of Newtownabbey are easy for us to get to. We’ll walk round with you and suggest only what your home needs.
+From Glengormley down to the shore at Whiteabbey and Jordanstown, homes in Newtownabbey come in all shapes and sizes. We’ll walk round with you, suggest only what your home needs, and we’re just down the road in Belfast if anything needs sorting later.

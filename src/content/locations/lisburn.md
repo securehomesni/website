@@ -12,4 +12,4 @@ services:
     intro: "From city-centre homes to houses in the surrounding villages, we design each alarm around how you use your home, with pet-friendly sensors where you need them and app control from anywhere."
 ---
 
-Lisburn is a short drive from our base in Belfast. Whether you’re in the city centre or one of the villages nearby, we’ll walk round with you and suggest only what your home needs.
+From older homes near the city centre to family houses out towards Hillsborough and Moira, no two homes in Lisburn are quite the same. We’ll walk round with you, suggest only what your home needs, and we’re only a short drive away if anything needs sorting later.

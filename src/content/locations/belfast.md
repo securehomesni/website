@@ -12,4 +12,4 @@ services:
     intro: "Whether it's a terrace, an apartment or a family home on the outskirts, we design each alarm around how you live, with pet-friendly sensors where you need them and an app to set and unset it from anywhere."
 ---
 
-Belfast is where we’re based, so we’re never far away. Whether it’s a terrace, an apartment or a family home, we’ll walk round with you and suggest only what your home needs.
+From red-brick terraces off the Lisburn Road to family homes in east Belfast, every house in the city is a little different. We’ll walk round with you, suggest only what your home needs, and as we’re based in Belfast, we’re never far away if anything needs sorting later.
