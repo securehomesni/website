@@ -38,7 +38,7 @@ const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 &
 /** Text size for a marker, given 1% of the map's width */
 export const fontSize = (kind: LocalMarker['kind'], u: number) => (kind === 'here' ? u * 4.6 : u * 3.4);
 /** Marker radius, given 1% of the map's width */
-export const radius = (kind: LocalMarker['kind'], u: number) => (kind === 'here' ? u * 2.2 : u * 1.2);
+export const radius = (kind: LocalMarker['kind'], u: number) => (kind === 'here' ? u * 2.4 : kind === 'base' ? u * 2.6 : u * 1.2);
 
 // Place each label beside its marker: right, left, above or below, whichever is free first
 function placeLabels(points: { name: string; x: number; y: number; kind: LocalMarker['kind'] }[], u: number) {
@@ -49,7 +49,7 @@ function placeLabels(points: { name: string; x: number; y: number; kind: LocalMa
   return points.map((p) => {
     const fs = fontSize(p.kind, u);
     const tw = p.name.length * fs * 0.56;
-    const gap = radius(p.kind, u) + u * 1.4;
+    const gap = radius(p.kind, u) + (p.kind === 'base' ? u * 2.2 : u * 1.4);
     const options = [
       { x: p.x + gap, y: p.y + fs * 0.35, anchor: 'start' as const, box: { x0: p.x + gap, x1: p.x + gap + tw, y0: p.y - fs * 0.6, y1: p.y + fs * 0.5 } },
       { x: p.x - gap, y: p.y + fs * 0.35, anchor: 'end' as const, box: { x0: p.x - gap - tw, x1: p.x - gap, y0: p.y - fs * 0.6, y1: p.y + fs * 0.5 } },
@@ -109,4 +109,65 @@ export function localMap(town: string, nearby: string[], base = 'Belfast') {
     water: loughs.map(toPath),
     markers,
   };
+}
+
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+/**
+ * The local map as an SVG string: a navy map with the town highlighted in green, rings around it,
+ * a dashed route from our base and the nearby towns we cover. Used by LocalMap.astro.
+ */
+export function localMapSvg(town: string, nearby: string[], base = 'Belfast'): string | null {
+  const map = localMap(town, nearby, base);
+  if (!map) return null;
+  const u = map.unit;
+  const f = (n: number) => +n.toFixed(2);
+  const here = map.markers.find((m) => m.kind === 'here')!;
+  const home = map.markers.find((m) => m.kind === 'base');
+  const others = map.markers.filter((m) => m.kind !== 'here').map((m) => m.name);
+  const description = `Map of ${town}${others.length ? ` and nearby areas we cover: ${others.join(', ')}` : ''}.${home ? ` We're based in ${base}.` : ''}`;
+
+  const out: string[] = [];
+  out.push(`<svg viewBox="${map.viewBox}" class="block h-auto w-full" role="img" aria-label="${esc(description)}">`);
+  // Sea, land and loughs
+  out.push(`<rect x="-5000" y="-5000" width="10000" height="10000" fill="#0c1825"/>`);
+  out.push(`<path d="${map.land}" fill="#183049" stroke="#2f4d6c" stroke-width="${f(u * 0.45)}" stroke-linejoin="round"/>`);
+  for (const d of map.water) out.push(`<path d="${d}" fill="#0c1825" stroke="#2f4d6c" stroke-width="${f(u * 0.4)}" stroke-linejoin="round"/>`);
+
+  // Rings around the town
+  for (const [r, o] of [[14, 0.5], [26, 0.3], [38, 0.18]] as const) {
+    out.push(`<circle cx="${here.x}" cy="${here.y}" r="${f(u * r)}" fill="none" stroke="#6fd9aa" stroke-opacity="${o}" stroke-width="${f(u * 0.35)}" stroke-dasharray="${f(u * 1.2)} ${f(u * 1)}"/>`);
+  }
+
+  // Dashed route from our base to the town, gently curved
+  if (home) {
+    const mx = (home.x + here.x) / 2;
+    const my = (home.y + here.y) / 2;
+    const dx = here.x - home.x;
+    const dy = here.y - home.y;
+    const cx = mx - dy * 0.18;
+    const cy = my + dx * 0.18;
+    out.push(`<path d="M${home.x} ${home.y}Q${f(cx)} ${f(cy)} ${here.x} ${here.y}" fill="none" stroke="#6fd9aa" stroke-width="${f(u * 0.55)}" stroke-dasharray="${f(u * 1.4)} ${f(u * 1.1)}" stroke-linecap="round"/>`);
+  }
+
+  for (const m of map.markers) {
+    if (m.kind === 'here') {
+      out.push(`<circle cx="${m.x}" cy="${m.y}" r="${f(u * 5)}" fill="#16835d" fill-opacity="0.3"/>`);
+      out.push(`<circle cx="${m.x}" cy="${m.y}" r="${f(radius('here', u))}" fill="#16835d" stroke="#ffffff" stroke-width="${f(u * 0.6)}"/>`);
+    } else if (m.kind === 'base') {
+      // Our base: a small house badge
+      const s = u * 2.6;
+      out.push(`<rect x="${f(m.x - s)}" y="${f(m.y - s)}" width="${f(s * 2)}" height="${f(s * 2)}" rx="${f(u * 0.7)}" fill="#6fd9aa"/>`);
+      out.push(`<path d="M${f(m.x - s * 0.55)} ${f(m.y + s * 0.5)}V${f(m.y - s * 0.05)}L${f(m.x)} ${f(m.y - s * 0.55)}L${f(m.x + s * 0.55)} ${f(m.y - s * 0.05)}V${f(m.y + s * 0.5)}Z" fill="#0c1825"/>`);
+    } else {
+      out.push(`<circle cx="${m.x}" cy="${m.y}" r="${f(radius('nearby', u))}" fill="#f5f6f2"/>`);
+    }
+    const weight = m.kind === 'here' ? 700 : 600;
+    const fill = m.kind === 'nearby' ? '#d9dfe5' : '#ffffff';
+    out.push(
+      `<text x="${m.label.x}" y="${m.label.y}" text-anchor="${m.label.anchor}" font-size="${f(fontSize(m.kind, u))}" font-weight="${weight}" fill="${fill}" paint-order="stroke" stroke="#0c1825" stroke-width="${f(u * 0.9)}" stroke-linejoin="round">${esc(m.name)}</text>`,
+    );
+  }
+  out.push('</svg>');
+  return out.join('');
 }

@@ -1,10 +1,10 @@
 ---
 /**
- * Small local map for a location page: the town, the nearby towns we also cover and our base
- * (marked green, like the town itself).
- * Inline SVG built from src/data/geo.ts (src/lib/localMap.ts), so there's no map service or cookies.
+ * Small local map for a location page: the town in green with rings around it, a dashed route
+ * from our base in Belfast, and the nearby towns we also cover. Inline SVG built from
+ * src/data/geo.ts by src/lib/localMap.ts, so there's no map service or cookies.
  */
-import { localMap, fontSize, radius } from '../../lib/localMap';
+import { localMapSvg } from '../../lib/localMap';
 import { site } from '../../config/site';
 
 interface Props {
@@ -13,42 +13,26 @@ interface Props {
 }
 const { town, nearby } = Astro.props;
 const base = site.address.locality;
-const map = localMap(town, nearby, base);
-const u = map?.unit ?? 1;
-const description = map
-  ? `Map of ${town} and nearby areas we cover: ${map.markers.filter((m) => m.kind !== 'here').map((m) => m.name).join(', ')}.`
-  : '';
+const svg = localMapSvg(town, nearby, base);
+const isBase = town === base;
 ---
-{map && (
-  <svg viewBox={map.viewBox} class="block h-auto w-full rounded-md border border-line" role="img" aria-label={description}>
-    <rect x="-2000" y="-2000" width="6000" height="6000" fill="#e6f3ec" />
-    <path d={map.land} fill="#ffffff" stroke="#16835d" stroke-width={u * 0.5} stroke-linejoin="round" />
-    {map.water.map((d) => <path d={d} fill="#e6f3ec" stroke="#16835d" stroke-width={u * 0.4} stroke-linejoin="round" />)}
-
-    {map.markers.map((m) => (
-      <g>
-        {m.kind === 'here' && <circle cx={m.x} cy={m.y} r={u * 4.5} fill="#16835d" fill-opacity="0.2" />}
-        <circle
-          cx={m.x}
-          cy={m.y}
-          r={radius(m.kind, u)}
-          fill={m.kind === 'nearby' ? '#142638' : '#126e4b'}
-          stroke="#ffffff"
-          stroke-width={u * 0.5}
-        />
-        <text
-          x={m.label.x}
-          y={m.label.y}
-          text-anchor={m.label.anchor}
-          font-size={fontSize(m.kind, u)}
-          font-weight={m.kind === 'here' ? 700 : 600}
-          fill="#142638"
-          paint-order="stroke"
-          stroke="#ffffff"
-          stroke-width={u * 1}
-          stroke-linejoin="round"
-        >{m.name}</text>
-      </g>
-    ))}
-  </svg>
+{svg && (
+  <figure class="overflow-hidden rounded-md bg-navy-deep shadow-[0_20px_40px_-24px_rgb(12_24_37/0.6)]">
+    <div set:html={svg} />
+    <figcaption class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 px-5 py-4 text-sm text-paper/90">
+      <span class="inline-flex items-center gap-2">
+        <span class="size-3 rounded-full bg-emerald ring-2 ring-white" aria-hidden="true"></span>{town}
+      </span>
+      {nearby.length > 0 && (
+        <span class="inline-flex items-center gap-2">
+          <span class="size-2 rounded-full bg-paper" aria-hidden="true"></span>Nearby areas we cover
+        </span>
+      )}
+      {!isBase && (
+        <span class="inline-flex items-center gap-2">
+          <span class="size-3 rounded-[3px] bg-emerald-soft" aria-hidden="true"></span>Our base in {base}
+        </span>
+      )}
+    </figcaption>
+  </figure>
 )}
