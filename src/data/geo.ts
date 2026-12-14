@@ -8,7 +8,7 @@ type LonLat = [number, number];
 export const towns: Record<string, LonLat> = {
   Belfast: [-5.93, 54.597],
   Lisburn: [-6.035, 54.512],
-  Newtownabbey: [-5.908, 54.66],
+  Newtownabbey: [-5.95, 54.675],
   Holywood: [-5.826, 54.638],
   Bangor: [-5.668, 54.66],
   Newtownards: [-5.693, 54.592],
@@ -18,6 +18,10 @@ export const towns: Record<string, LonLat> = {
   Comber: [-5.741, 54.549],
   Dundonald: [-5.799, 54.594],
   Carryduff: [-5.886, 54.513],
+  // Nearby towns shown on the local maps
+  Hillsborough: [-6.08, 54.462],
+  Moira: [-6.229, 54.48],
+  Donaghadee: [-5.535, 54.641],
 };
 
 /** Northern Ireland, clockwise from Derry/Londonderry (more detail around Belfast Lough and the Ards) */

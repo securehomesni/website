@@ -167,7 +167,9 @@ export const serviceInterest: Record<string, string> = {
 };
 /** Link to the call-back form with options ticked, e.g. quoteLink('CCTV') */
 export const quoteLink = (...interests: string[]) =>
-  `/contact/?${interests.map((i) => `interest=${encodeURIComponent(i).replace(/%20/g, '+')}`).join('&')}#quote`;
+  interests.length
+    ? `/contact/?${interests.map((i) => `interest=${encodeURIComponent(i).replace(/%20/g, '+')}`).join('&')}#quote`
+    : '/contact/#quote';
 
 export const locationServices = ['cctv', 'intruder-alarms'];
 // Page titles for those pages: "CCTV Installation in Bangor"
