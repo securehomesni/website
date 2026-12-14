@@ -126,7 +126,6 @@ Built from `src/content/services/*.md` and targeted at Northern Ireland as a who
 - `/areas/<town>/` targets "security company in <town>": services in the town, local copy (the Markdown body of `src/content/locations/<town>.md`), why choose us, our process and the areas map.
 - `/areas/<town>/cctv/` and `/areas/<town>/intruder-alarms/` ("CCTV installation in <town>") are built for every location, from the services listed in `locationServices` in `src/config/site.ts`. Security lighting and repairs have no location pages and link to the main service page instead.
 - Write local copy for each of these under `services` in the location's file, e.g. `services: { cctv: { intro: "…" } }`. Until you do, a template sentence is shown (flagged as a placeholder). Near-identical pages can harm rankings, so make each one genuinely local.
-- Location pages show recent police-recorded crime near each town (`src/lib/crime.ts`), fetched from data.police.uk (PSNI data, Open Government Licence) every time the site builds, so redeploy to refresh it. If the police API is down the section is left out and the build carries on. Set `SKIP_CRIME_DATA=1` to skip it (e.g. offline). Town centre points are in `src/data/geo.ts`.
 - Location pages show a customer review (`reviews.featured` in `src/config/site.ts`). For now it's a review of Unified Integrated Systems, labelled as such; swap in a local Secure Homes NI review when you have one and set `forOperator: false`.
 - On the CCTV and alarm service pages, the town list links to that service's page for each town.
 
